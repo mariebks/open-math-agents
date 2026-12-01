@@ -37,3 +37,6 @@ For a Lucas certificate of a candidate $p$, the verifier checks the complete pri
 The logarithm routine separates a power of two and expands $\log(u)=2\operatorname{atanh}((u-1)/(u+1))$ on $1\le u\le2$. It bounds the first 16 terms using directed integer rounding, and bounds the positive remainder by a geometric series. The rounding scale is $2^{-48}$.
 
 `Upper.lean` imports the project’s actual A007497 statement. Lean 4.33.1 verifies that the rounded Robin bound and the specified finite checks imply the strict upper inequality at every index. Its axiom audit reports `propext`, `Classical.choice` and `Quot.sound`. Robin’s theorem is supplied by the published proof, and `verify.py` supplies the finite checks. The Lean file exposes those two inputs as hypotheses.
+
+
+`Bridge.lean` independently proves the finite analytic inequality at every integer from 1,000 to 32,767 in the Lean kernel. It covers the interval with 163 consecutive blocks. For a positive rational `m/d`, comparisons between `m^2048` and `2^k d^2048` enclose its logarithm using Mathlib’s bounds on `log 2`. Lean checks the exact integer comparisons, the monotonic bounds within each block and the coverage of the whole interval. This file only imports Mathlib. Its axiom audit reports `propext`, `Classical.choice` and `Quot.sound`.
