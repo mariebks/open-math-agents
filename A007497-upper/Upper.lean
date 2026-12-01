@@ -113,7 +113,10 @@ def FiniteChecks : Prop :=
   ∀ n : ℕ, 1000 ≤ n → n < 32768 → R (log (E n)) < 2*log n
 
 /-- The upper half of Cloitre's inequality at every index in the project statement. -/
-theorem upper_of_robin_and_checks (hr : RobinBound) (hf : FiniteChecks) :
+theorem upper_of_orbit_bound_and_checks
+    (hr : ∀ n : ℕ, 1000 ≤ n →
+      (ArithmeticFunction.sigma 1 (a n) : ℝ) / a n ≤ R (log (log (a n))))
+    (hf : FiniteChecks) :
     ∀ n : ℕ, 2 ≤ n → (a (n+1) : ℝ) / a n < 2*log n := by
   obtain ⟨hpref,hstart,hbridge⟩ := hf
   have step (n : ℕ) (hn : 1000 ≤ n) (he : log (a n) ≤ E n) :
@@ -126,7 +129,7 @@ theorem upper_of_robin_and_checks (hr : RobinBound) (hf : FiniteChecks) :
       linarith [Real.log_le_log (by norm_num : (0:ℝ)<3) hla,Real.log_three_gt_d9]
     have hw : log (log (a n)) ≤ log (E n) := log_le_log (by linarith) he
     rw [step_eq n (by omega)]
-    apply lt_of_le_of_lt (hr _ (by omega))
+    apply lt_of_le_of_lt (hr n hn)
     apply lt_of_le_of_lt (increasing_R hv hw)
     by_cases h : n < 32768
     · exact hbridge n hn h
@@ -157,6 +160,24 @@ theorem upper_of_robin_and_checks (hr : RobinBound) (hf : FiniteChecks) :
       unfold E at ih ⊢
       push_cast
       nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ n+1-1000) (sub_nonneg.mpr hinc)]
+
+/-- The published uniform estimate can be used on every term of the orbit. -/
+theorem upper_of_robin_and_checks (hr : RobinBound) (hf : FiniteChecks) :
+    ∀ n : ℕ, 2 ≤ n → (a (n+1) : ℝ) / a n < 2*log n :=
+  upper_of_orbit_bound_and_checks (fun n hn => hr _ (by
+    have := orbit_size n (by omega)
+    omega)) hf
+
+/-- Each positive iterate divides itself, so taking its divisor sum cannot decrease it. -/
+theorem orbit_mono {i j : ℕ} (hi : 1 ≤ i) (hij : i ≤ j) : a i ≤ a j := by
+  induction j, hij using Nat.le_induction with
+  | base => rfl
+  | succ j h ih =>
+    apply ih.trans
+    rw [step_eq j (by omega),ArithmeticFunction.sigma_one_apply]
+    have hm : a j ≠ 0 := by have := orbit_size j (by omega); omega
+    exact Finset.single_le_sum (f:=fun d : ℕ => d) (fun _ _ => Nat.zero_le _)
+      (Nat.mem_divisors.mpr ⟨dvd_rfl,hm⟩)
 
 #print axioms upper_of_robin_and_checks
 end IteratedSigma
