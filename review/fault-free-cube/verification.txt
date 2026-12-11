@@ -1,0 +1,32 @@
+law-full.log (exit 0)
+'FaultFree.attains_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.eventually_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.Tiling.interface_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.fault_free_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.fault_free_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+law-replay.log (exit 0)
+replaying FaultFreeCube
+
+geometry-full.log (exit 0)
+'FaultFree.Tiling.interface_eq_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.RealTiling.place_snap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.real_iff_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.Tiling.free_iff_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.ClosedTiling.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.ClosedTiling.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.geometric_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.geometric_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.Tiling.five_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.ClosedTiling.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.ClosedTiling.all_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+geometry-replay.log (exit 0)
+replaying CubeGeometry
+
+geometry.log (exit 0)
+Verified 961 constructions over all 2 <= n <= 32 and 5 <= k <= 2n+1.
+Containment, pairwise disjointness, total volume, no fault planes, and interface passed.
+For n <= 12, also verified every cell and counted internal unit faces directly.
+These checks concern the upper bound. The general lower bound is proved separately.
