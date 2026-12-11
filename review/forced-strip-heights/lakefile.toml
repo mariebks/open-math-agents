@@ -1,0 +1,50 @@
+name = "forced-strip-heights"
+version = "1.0.0"
+defaultTargets = ["Forced"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "RectangleDoubling"
+
+[[lean_lib]]
+name = "ProfileWidth"
+
+[[lean_lib]]
+name = "ProfileLower"
+
+[[lean_lib]]
+name = "OffHeight"
+
+[[lean_lib]]
+name = "Exclude"
+
+[[lean_lib]]
+name = "CenterLower"
+
+[[lean_lib]]
+name = "ProfilePieces"
+
+[[lean_lib]]
+name = "ProfileUpper"
+
+[[lean_lib]]
+name = "GeometryAudit"
+
+[[lean_lib]]
+name = "FaultFreeCube"
+
+[[lean_lib]]
+name = "CubeGeometry"
+
+[[lean_lib]]
+name = "CuboidDoubling"
+
+[[lean_lib]]
+name = "ProfileBounds"
+
+[[lean_lib]]
+name = "Forced"
