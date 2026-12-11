@@ -1,0 +1,62 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+lean -j 1 -DautoImplicit=false -DrelaxedAutoImplicit=false
+leanchecker --verbose for each module
+25 axiom reports checked against the allowlist of propext, Classical.choice, Quot.sound.
+Successful run. Elapsed compilation and kernel times below are in seconds.
+
+UnitFaces.lean compile 1.682 replay 1.414
+SHA256 79e4780ef2a3886e3b889e7ec007c6966977cfcc5424a3514fcf17a8882a078c
+  CubeInterface.mem_xWall
+  CubeInterface.mem_yWall
+  CubeInterface.mem_zWall
+  CubeInterface.wall_card
+
+Rosette.lean compile 1.571 replay 1.52
+SHA256 01382e7dcab373c11e1e54b0c5b4ffc99cab925ffd7e3f068ef5398ceebc469a
+  CubeRosette.cyclicInterval_card
+  CubeRosette.cyclicInterval_nonempty
+  CubeRosette.cyclicInterval_proper
+  CubeRosette.cyclicInterval_injective
+  CubeRosette.encode_bijective
+  CubeRosette.rosetteEquiv
+
+Incidence.lean compile 1.88 replay 1.561
+SHA256 435d5ae5c308ea9f3c9b0628c9ee3cfaba759e6b4c9f634e9ce0b4bcf695de37
+  CubeRosette.consecutive_lengths
+  CubeRosette.consecutive_starts
+
+Correspondence.lean compile 1.582 replay 1.408
+SHA256 d3a89e21550b212e2cf693fd8c0dbc8bec85934bf673400e77c20522f68d2537
+  CubeInterface.fold_flat
+  CubeInterface.flat_fold
+  CubeInterface.planarEquiv
+  CubeInterface.faceLabelEquiv
+  CubeInterface.level_is_depth
+
+Junction.lean compile 1.545 replay 1.372
+SHA256 613bdd34a472913a7bd3372dcf1ef797def483e0edad618a29a46efa0d99b956
+  Junction.obstruction
+  Junction.contact_bound
+  Junction.achieved_count
+
+Regions.lean compile 1.419 replay 1.383
+SHA256 254695a340da62957474c649b8a202e5e90d212e0f17b6abdd2bec6781843edd
+  CubeRosette.directed_bijective
+  CubeRosette.exchanged_disks
+  CubeInterface.center_iff
+  CubeInterface.exterior_at
+  CubeInterface.regionEquiv
+
+verify.log (exit 0)
+Circle arrangements: 19
+Crossings: 3534
+Open arcs: 7068
+Canonical cubes: 55
+Unit faces: 13222
+Smallest example at each piece count:
+n=3 k=4 faces=13
+n=6 k=5 faces=44
+n=10 k=6 faces=113
+n=15 k=7 faces=244
+n=21 k=8 faces=467
