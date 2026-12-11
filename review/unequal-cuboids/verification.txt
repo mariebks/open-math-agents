@@ -1,0 +1,44 @@
+release-compile.log (exit 0)
+'RectangleDoubling.rectangle_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.doubling_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.no_four_in_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+kernel-replay.log (exit 0)
+replaying RectangleDoubling
+
+law-full.log (exit 0)
+'FaultFree.attains_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.eventually_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.Tiling.interface_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.fault_free_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.fault_free_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+law-replay.log (exit 0)
+replaying FaultFreeCube
+
+geometry-full.log (exit 0)
+'FaultFree.Tiling.interface_eq_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.RealTiling.place_snap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.real_iff_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.Tiling.free_iff_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.ClosedTiling.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.ClosedTiling.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.geometric_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.geometric_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.Tiling.five_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.ClosedTiling.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.ClosedTiling.all_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaultFree.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+geometry-replay.log (exit 0)
+replaying CubeGeometry
+
+cuboid-full.log (exit 0)
+'CuboidDoubling.extrude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuboidDoubling.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuboidDoubling.surface_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuboidDoubling.cuboid_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuboidDoubling.cuboid_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+cuboid-replay.log (exit 0)
+replaying CuboidDoubling
