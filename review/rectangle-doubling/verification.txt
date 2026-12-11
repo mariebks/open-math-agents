@@ -1,0 +1,21 @@
+release-compile.log (exit 0)
+'RectangleDoubling.rectangle_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.doubling_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.no_four_in_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+kernel-replay.log (exit 0)
+replaying RectangleDoubling
+
+GeometryAudit.log (exit 0)
+'RectangleDoubling.Tiling.wall_eq_sharedLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.doubling_by_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.interval_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.real_iff_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.closed_iff_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.ClosedTiling.to_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.geometric_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.geometric_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.geometric_no_four_in_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GeometryAudit-replay.log (exit 0)
+replaying GeometryAudit
