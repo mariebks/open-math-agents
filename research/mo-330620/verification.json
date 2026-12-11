@@ -1,0 +1,16 @@
+{
+  "theorem": "QBinomialFive.bounded_five",
+  "claim": "The q-binomial inequality for all natural a,b,j,k with a<=b, j<=k and min(a,b-a)*j<=5.",
+  "sha256": "ac256425b04792b2457925231750d4ff03c88e445ab099b4aa09de548fcc72e6",
+  "toolchain": "Lean 4.33.1",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "standalone_compile": true,
+  "kernel_replay": true,
+  "audit_seconds": 16.65,
+  "audit_peak_mib": 655.3,
+  "full_original_problem_solved": false
+}
