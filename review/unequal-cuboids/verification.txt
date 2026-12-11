@@ -42,3 +42,46 @@ cuboid-full.log (exit 0)
 
 cuboid-replay.log (exit 0)
 replaying CuboidDoubling
+
+GeometryAudit.log (exit 0)
+'RectangleDoubling.Tiling.wall_eq_sharedLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.doubling_by_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.interval_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.real_iff_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.closed_iff_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.ClosedTiling.to_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.geometric_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.geometric_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.geometric_no_four_in_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GeometryAudit-replay.log (exit 0)
+replaying GeometryAudit
+
+stair-full.log (exit 0)
+'RectangleDoubling.Stair.thick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.Stair.interior_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.Stair.next_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuboidDoubling.surface_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.Stair.next_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.Stair.next_cuboids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.Stair.next_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+stair-replay.log (exit 0)
+replaying Staircase
+
+closed-full.log (exit 0)
+'RectangleDoubling.Stair.closed_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangleDoubling.Stair.closed_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+closed-replay.log (exit 0)
+replaying ClosedMinima
+
+examples.log (exit 0)
+n=10 m=7 wall=21 total_surface=842
+n=11 m=7 wall=22 total_surface=1012
+n=14 m=8 wall=27 total_surface=1622
+n=15 m=8 wall=28 total_surface=1856
+n=16 m=8 wall=29 total_surface=2106
+Checked 377 square and 377 cube constructions across 7 <= m <= 32.
+Direct unit-cell adjacency checks passed for 5 pairs with n <= 18.
+These finite checks concern the constructions. Lean proves optimality.

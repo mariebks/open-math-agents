@@ -1,6 +1,6 @@
 name = "unequal-cuboids"
 version = "1.0.0"
-defaultTargets = ["CuboidDoubling"]
+defaultTargets = ["ClosedMinima"]
 
 [[require]]
 name = "mathlib"
@@ -18,3 +18,12 @@ name = "CubeGeometry"
 
 [[lean_lib]]
 name = "CuboidDoubling"
+
+[[lean_lib]]
+name = "Staircase"
+
+[[lean_lib]]
+name = "GeometryAudit"
+
+[[lean_lib]]
+name = "ClosedMinima"
