@@ -1,0 +1,20 @@
+{
+  "theorem": "QBinomialRemaining.full_of_center",
+  "statement": "CenterDominance -> CenterRatio -> original q-binomial conjecture",
+  "unproved_hypotheses": [
+    "QBinomialRemaining.CenterDominance",
+    "QBinomialRemaining.CenterRatio"
+  ],
+  "sha256": "650a4449f160702a9772cd8b13755b968dd842b9f140189299c9656e3d841e9b",
+  "standalone_compile": true,
+  "kernel_replay": true,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audit_seconds": 26.17,
+  "audit_peak_mib": 1005.3,
+  "full_original_problem_solved": false,
+  "unconditional_stretched_case_credit": "apullin, PR 241087"
+}

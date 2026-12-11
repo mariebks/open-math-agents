@@ -40,3 +40,20 @@ Attribution:
 
 This research branch preserves a verified intermediate result. A proof of the
 remaining unrestricted compact regime is still needed for a full submission.
+
+Further progress toward the unrestricted case:
+QBinomialRemainingVerified.lean gives a standalone, kernel-replayed conditional
+proof of the original conjecture from two explicit propositions:
+  CenterDominance: comparison at the central coefficient in the remaining
+    compact regime min(a,b-a)*j >= 6.
+  CenterRatio: the shifted smaller polynomial's coefficient divided by the
+    larger polynomial's coefficient is maximal at the middle, in that regime.
+Both propositions are UNPROVED. Kernel replay validates the implication, not
+these premises. This file also includes @apullin's complete stretched-case
+proof, with credit, independently checked. The combined audit took 26.17
+seconds and peaked at 1005.3 MiB under the same resource limits.
+
+A proposed stronger unimodality assertion fails already at a=c=3,j=2,k=3.
+A separate centered-ratio proposal survived 77 small exact tests; those tests
+are evidence only and are not used as a proof of either remaining proposition.
+No upstream solution PR has been opened for the unrestricted conjecture.
