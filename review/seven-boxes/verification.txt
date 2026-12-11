@@ -1,0 +1,84 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+lean -j 1 -DautoImplicit=false -DrelaxedAutoImplicit=false
+leanchecker --verbose for each module
+42 axiom reports checked against the allowlist of propext, Classical.choice, Quot.sound.
+Successful run. Elapsed compilation and kernel times below are in seconds.
+
+RectangleDoubling.lean compile 13.766 replay 2.928
+SHA256 1dd59ccb36433c54b88168d7927fa6e6a1eca7918a0c772e4487ee4292cfec85
+  RectangleDoubling.rectangle_doubling
+  RectangleDoubling.doubling_extended
+  RectangleDoubling.no_four_in_three
+
+GeometryAudit.lean compile 3.708 replay 1.702
+SHA256 a60fe9c98247628f382661446262cf08eb7a11733239ffd21af9a01cf017b994
+  RectangleDoubling.Tiling.wall_eq_sharedLength
+  RectangleDoubling.doubling_by_edges
+  RectangleDoubling.interval_grid
+  RectangleDoubling.real_iff_cell
+  RectangleDoubling.closed_iff_cell
+  RectangleDoubling.ClosedTiling.to_edges
+  RectangleDoubling.geometric_doubling
+  RectangleDoubling.geometric_extended
+  RectangleDoubling.geometric_no_four_in_three
+
+FaultFreeCube.lean compile 18.556 replay 5.265
+SHA256 9299247c0e4ef410eb7e323d66350840804ef39e1be2bb74251490fdb7a13756
+  FaultFree.attains_range
+  FaultFree.eventually_attains
+  FaultFree.Tiling.interface_lower
+  FaultFree.fault_free_range
+  FaultFree.fault_free_law
+
+CubeGeometry.lean compile 5.571 replay 2.04
+SHA256 0fc4f9ca1cda405f9cd52ec0e790e5c37c368e5622932e452bc6289a91b2da06
+  FaultFree.Tiling.interface_eq_faces
+  FaultFree.RealTiling.place_snap
+  FaultFree.real_iff_cell
+  FaultFree.Tiling.free_iff_real
+  FaultFree.ClosedTiling.faces
+  FaultFree.ClosedTiling.lower
+  FaultFree.geometric_range
+  FaultFree.geometric_law
+  FaultFree.Tiling.five_le
+  FaultFree.ClosedTiling.counts
+  FaultFree.ClosedTiling.all_lower
+  FaultFree.exact_minimum
+
+CuboidDoubling.lean compile 5.59 replay 2.051
+SHA256 0fd7889e72523f1f5cf846ad60a3951bbdf6ef5e428aeefa1a56cb3298ecdd0d
+  CuboidDoubling.extrude
+  CuboidDoubling.transfer
+  CuboidDoubling.surface_transfer
+  CuboidDoubling.cuboid_doubling
+  CuboidDoubling.cuboid_extended
+
+SevenBoxes.lean compile 9.246 replay 3.002
+SHA256 7bbc3bca30b89b63d704bf4897955fc0559a63e7cf24fab40897ee7ad3e0aac0
+  RectangleDoubling.Seven.square_cost
+  CuboidDoubling.surface_sharp
+  RectangleDoubling.Seven.six_upper
+  RectangleDoubling.Seven.six_lower
+  RectangleDoubling.Seven.six_rectangles
+  RectangleDoubling.Seven.seven_boxes
+  RectangleDoubling.Seven.high_upper
+  RectangleDoubling.Seven.seven_all
+
+verify.log (exit 0)
+n=5 wall=14 internal_area=39 surface=228
+n=6 wall=15 internal_area=51 surface=318
+n=7 wall=16 internal_area=65 surface=424
+n=8 wall=16 internal_area=80 surface=544
+n=9 wall=17 internal_area=98 surface=682
+n=10 wall=18 internal_area=118 surface=836
+n=11 wall=19 internal_area=140 surface=1006
+n=12 wall=20 internal_area=164 surface=1192
+n=13 wall=21 internal_area=190 surface=1394
+n=14 wall=22 internal_area=218 surface=1612
+n=15 wall=19 internal_area=244 surface=1838
+n=16 wall=20 internal_area=276 surface=2088
+n=17 wall=21 internal_area=310 surface=2354
+n=18 wall=22 internal_area=346 surface=2636
+Verified 14 square and 14 cube layouts by unit adjacency.
+This checks the witnesses. The Lean proof supplies optimality.
