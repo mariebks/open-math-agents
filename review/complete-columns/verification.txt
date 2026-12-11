@@ -1,0 +1,173 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+lean -j 1 -DautoImplicit=false -DrelaxedAutoImplicit=false
+leanchecker --verbose for each module
+95 axiom reports checked against the allowlist of propext, Classical.choice, Quot.sound.
+Successful run. Elapsed compilation and kernel times below are in seconds.
+
+RectangleDoubling.lean compile 13.475 replay 3.201
+SHA256 1dd59ccb36433c54b88168d7927fa6e6a1eca7918a0c772e4487ee4292cfec85
+  RectangleDoubling.rectangle_doubling
+  RectangleDoubling.doubling_extended
+  RectangleDoubling.no_four_in_three
+
+GeometryAudit.lean compile 3.43 replay 1.563
+SHA256 a60fe9c98247628f382661446262cf08eb7a11733239ffd21af9a01cf017b994
+  RectangleDoubling.Tiling.wall_eq_sharedLength
+  RectangleDoubling.doubling_by_edges
+  RectangleDoubling.interval_grid
+  RectangleDoubling.real_iff_cell
+  RectangleDoubling.closed_iff_cell
+  RectangleDoubling.ClosedTiling.to_edges
+  RectangleDoubling.geometric_doubling
+  RectangleDoubling.geometric_extended
+  RectangleDoubling.geometric_no_four_in_three
+
+FaultFreeCube.lean compile 18.323 replay 5.398
+SHA256 9299247c0e4ef410eb7e323d66350840804ef39e1be2bb74251490fdb7a13756
+  FaultFree.attains_range
+  FaultFree.eventually_attains
+  FaultFree.Tiling.interface_lower
+  FaultFree.fault_free_range
+  FaultFree.fault_free_law
+
+CubeGeometry.lean compile 5.751 replay 2.055
+SHA256 0fc4f9ca1cda405f9cd52ec0e790e5c37c368e5622932e452bc6289a91b2da06
+  FaultFree.Tiling.interface_eq_faces
+  FaultFree.RealTiling.place_snap
+  FaultFree.real_iff_cell
+  FaultFree.Tiling.free_iff_real
+  FaultFree.ClosedTiling.faces
+  FaultFree.ClosedTiling.lower
+  FaultFree.geometric_range
+  FaultFree.geometric_law
+  FaultFree.Tiling.five_le
+  FaultFree.ClosedTiling.counts
+  FaultFree.ClosedTiling.all_lower
+  FaultFree.exact_minimum
+
+CuboidDoubling.lean compile 5.936 replay 2.113
+SHA256 0fd7889e72523f1f5cf846ad60a3951bbdf6ef5e428aeefa1a56cb3298ecdd0d
+  CuboidDoubling.extrude
+  CuboidDoubling.transfer
+  CuboidDoubling.surface_transfer
+  CuboidDoubling.cuboid_doubling
+  CuboidDoubling.cuboid_extended
+
+SevenBoxes.lean compile 8.573 replay 2.837
+SHA256 7bbc3bca30b89b63d704bf4897955fc0559a63e7cf24fab40897ee7ad3e0aac0
+  RectangleDoubling.Seven.square_cost
+  CuboidDoubling.surface_sharp
+  RectangleDoubling.Seven.six_upper
+  RectangleDoubling.Seven.six_lower
+  RectangleDoubling.Seven.six_rectangles
+  RectangleDoubling.Seven.seven_boxes
+  RectangleDoubling.Seven.high_upper
+  RectangleDoubling.Seven.seven_all
+
+Staircase.lean compile 23.247 replay 3.479
+SHA256 29d2ba3f803c00154faa103061af609da4db6aed5a3703ec923d86d355611963
+  RectangleDoubling.Stair.thick
+  RectangleDoubling.Stair.interior_strict
+  RectangleDoubling.Stair.next_upper
+  CuboidDoubling.surface_plus
+  RectangleDoubling.Stair.next_minimum
+  RectangleDoubling.Stair.next_cuboids
+  RectangleDoubling.Stair.next_step
+
+EightBoxes.lean compile 13.711 replay 5.234
+SHA256 c0fd2632f85ba13f0c424f1070c867d4f323045badc7774c89602dce0b4d1084
+  RectangleDoubling.Eight.estimate
+  RectangleDoubling.Eight.feasible
+  RectangleDoubling.Eight.tight
+  RectangleDoubling.Eight.seven_upper
+  RectangleDoubling.Eight.large_upper
+  CuboidDoubling.missing
+  CuboidDoubling.surface_two_layers
+  RectangleDoubling.Eight.cell
+  RectangleDoubling.Eight.eight_all
+  RectangleDoubling.Eight.possible
+
+NineBoxes.lean compile 12.536 replay 3.344
+SHA256 285796b0d1a96178503c3e64f5cba03175ea42d795af24e6f08b1560da9a17bc
+  RectangleDoubling.Nine.six
+  RectangleDoubling.Nine.gap
+  RectangleDoubling.Nine.giant
+  RectangleDoubling.Nine.min_cost
+  RectangleDoubling.Nine.min_area
+  RectangleDoubling.Nine.tile_cost
+  RectangleDoubling.Nine.small_seven
+  RectangleDoubling.Nine.feasible
+  RectangleDoubling.Nine.layout9_packing
+  RectangleDoubling.Nine.layout9_area
+  RectangleDoubling.Nine.layout9_shapes
+  RectangleDoubling.Nine.eight_upper
+  RectangleDoubling.Nine.tight
+  RectangleDoubling.Nine.firstSix_bounds
+  RectangleDoubling.Nine.large_cases
+  RectangleDoubling.Nine.large_packing
+  RectangleDoubling.Nine.large_shapes
+  RectangleDoubling.Nine.large_min
+  RectangleDoubling.Nine.middle
+  CuboidDoubling.surface_two_layers_sharp
+  RectangleDoubling.Nine.cell
+  RectangleDoubling.Nine.nine_all
+  RectangleDoubling.Nine.possible
+
+TinyPrices.lean compile 1.842 replay 1.714
+SHA256 81dd75a83f66c19b54fb1f26a9d3217619ede70cf265a6ce0d750f9c44dd2b76
+  CuboidDoubling.Tiny.capacity_bound
+  CuboidDoubling.Tiny.price_bound
+  CuboidDoubling.Tiny.sound
+  CuboidDoubling.Tiny.impossible
+  CuboidDoubling.Tiny.certificate
+
+TinyReduction.lean compile 1.924 replay 1.608
+SHA256 09ac3ed69bcd69bfc5f06a4889ebe621beea6849fe6610bc1725c313ca049b85
+  CuboidDoubling.Tiny.reduce
+
+TinyUpper.lean compile 1.888 replay 1.474
+SHA256 bc78c8423b9b4aa132c7f402dde90f7649048dcc2a13747633afa487789d97c8
+  CuboidDoubling.Tiny.tiling_of_volume
+  CuboidDoubling.Tiny.unequal_of_diagonals
+  CuboidDoubling.Tiny.attain
+
+CompleteColumns.lean compile 1.564 replay 1.417
+SHA256 e54716ae002bec576970ff9b7dc98a7bd414fc9bba7853ce791590e55d47ff25
+  CuboidDoubling.Tiny.small_exact
+  CuboidDoubling.Tiny.too_small
+  CuboidDoubling.complete_columns
+  CuboidDoubling.columns_feasible
+
+verify.log (exit 0)
+Checked twelve rectangle inequalities.
+Side   T(n,7)   T(n,8)   T(n,9)
+   4      170      180      194
+   5      228      238      270
+   6      318      326      336
+   7      424      432      440
+   8      544      554      562
+   9      682      692      700
+  10      836      842      852
+  11     1006     1012     1022
+  12     1192     1196     1208
+  13     1394     1398     1408
+  14     1612     1616     1622
+  15     1838     1850     1856
+  16     2088     2100     2106
+  17     2354     2366     2370
+  18     2636     2648     2652
+  19     2934     2946     2950
+  20     3248     3260     3264
+  21     3578     3580     3594
+  22     3924     3926     3940
+  23     4286     4288     4302
+  24     4664     4666     4680
+  25     5058     5060     5074
+  26     5468     5470     5484
+  27     5894     5896     5910
+  28     6336     6338     6340
+  29     6794     6796     6798
+  30     7268     7270     7272
+Verified 77 square and 81 cube layouts by unit adjacency.
+These checks confirm attainment. Lean also supplies optimality.
