@@ -1,0 +1,97 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "strict_implicits": true,
+  "runs": [
+    [
+      {
+        "module": "PolyBase",
+        "sha256": "355497485a6db7f80586470998749a8cbbe83a0a81dc0c846afca943c9ad2d58",
+        "theorems": [
+          "PolyOrder.mem_board"
+        ],
+        "compile_s": 1.307,
+        "kernel_s": 1.355
+      },
+      {
+        "module": "Crossing",
+        "sha256": "363ddf452c03580bcb41ea4a23b5b59a00293ff8abff48cf1faa6834c2e9b959",
+        "theorems": [
+          "PolyOrder.ray_count"
+        ],
+        "compile_s": 3.064,
+        "kernel_s": 1.767
+      },
+      {
+        "module": "TileSize",
+        "sha256": "3d4248b3f08631d1247898f5b8c4e8873bf86e0a7c9c7c7703a24171562334f1",
+        "theorems": [
+          "PolyOrder.rigid_poly",
+          "PolyOrder.not_inside"
+        ],
+        "compile_s": 1.411,
+        "kernel_s": 1.462
+      },
+      {
+        "module": "EdgeCount",
+        "sha256": "bc4332838b1723e473defdd10fbdadf6db57310a903d27ebd67d3f838edbc023",
+        "theorems": [
+          "PolyOrder.edge_count"
+        ],
+        "compile_s": 1.543,
+        "kernel_s": 1.437
+      },
+      {
+        "module": "Confine",
+        "sha256": "4ebd4660f02ba8baf6092ab82c1783abd675c65c926d1dc770be998b952a6e3c",
+        "theorems": [
+          "PolyOrder.on_component",
+          "PolyOrder.confines"
+        ],
+        "compile_s": 1.727,
+        "kernel_s": 1.508
+      },
+      {
+        "module": "Perimeter",
+        "sha256": "2ae0ec69f13719ce390e0cc94a86b268ed04f6b12ad03b8c0c7c5fa1b73db225",
+        "theorems": [
+          "PolyOrder.reflect_rigid",
+          "PolyOrder.owns_corner",
+          "PolyOrder.perimeter"
+        ],
+        "compile_s": 1.975,
+        "kernel_s": 1.437
+      },
+      {
+        "module": "Belt",
+        "sha256": "6c8ed025b698d1a074053aeda50e07c0e1317b2121d1288911074cd210050a16",
+        "theorems": [
+          "PolyOrder.rigid_card",
+          "PolyOrder.belt_count"
+        ],
+        "compile_s": 1.422,
+        "kernel_s": 1.352
+      },
+      {
+        "module": "StripArea",
+        "sha256": "68c43b14d7972fb0d8ebf49f12fdcbe3ea8a9c7ba1e936310cd1a6e4319c7711",
+        "theorems": [
+          "PolyOrder.rect_card",
+          "PolyOrder.strip_area"
+        ],
+        "compile_s": 1.232,
+        "kernel_s": 1.495
+      },
+      {
+        "module": "Density",
+        "sha256": "b95c61dcbb5144f28a07d516c700226535c3693af4b53ea8674198d7c07d9267",
+        "theorems": [
+          "PolyOrder.corner_density",
+          "PolyOrder.strict_density"
+        ],
+        "compile_s": 1.236,
+        "kernel_s": 1.426
+      }
+    ]
+  ]
+}
