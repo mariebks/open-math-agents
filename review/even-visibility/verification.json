@@ -1,0 +1,33 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "strict_implicits": true,
+  "runs": [
+    [
+      {
+        "module": "Visibility",
+        "sha256": "4cbd7e7c04370360bf338893702da36b9b5fd2a0ee1bc6f4dd5ad70849d1d8a6",
+        "theorems": [
+          "EvenVisibility.adjacent_coprime",
+          "EvenVisibility.adjacent_ne",
+          "EvenVisibility.flat_impossible",
+          "EvenVisibility.three_radii",
+          "EvenVisibility.radial_obstruction",
+          "EvenVisibility.singular_near_min",
+          "EvenVisibility.singular_exists",
+          "EvenVisibility.Gap.gap_sum",
+          "EvenVisibility.Gap.gap_eight",
+          "EvenVisibility.Gap.coprime_gap",
+          "EvenVisibility.Gap.unit_gap",
+          "EvenVisibility.first_layer",
+          "EvenVisibility.linear_min_transfer",
+          "EvenVisibility.even_linear_min",
+          "EvenVisibility.support_cast",
+          "EvenVisibility.odd_height"
+        ],
+        "compile_s": 5.183,
+        "kernel_s": 1.918
+      }
+    ]
+  ]
+}
