@@ -1,0 +1,144 @@
+{
+  "location": "cloud",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "runs": [
+    [
+      {
+        "module": "RectangleDoubling",
+        "sha256": "1dd59ccb36433c54b88168d7927fa6e6a1eca7918a0c772e4487ee4292cfec85",
+        "theorems": [
+          "RectangleDoubling.rectangle_doubling",
+          "RectangleDoubling.doubling_extended",
+          "RectangleDoubling.no_four_in_three"
+        ],
+        "compile_s": 12.542,
+        "kernel_s": 3.068
+      },
+      {
+        "module": "Parameters",
+        "sha256": "3c0eebc25f4d5ea9e72f45ccf5e77cfd7844bfa45f4ec7c561a8c698c3851eda",
+        "theorems": [
+          "RectangleDoubling.Dense.parameters"
+        ],
+        "compile_s": 2.025,
+        "kernel_s": 1.769
+      },
+      {
+        "module": "Parts",
+        "sha256": "b7ed8cb85b4833235832fddbcd55007df56e8f0a6a5821cefb8bddcfdf1d7666",
+        "theorems": [
+          "RectangleDoubling.Dense.Part.join",
+          "RectangleDoubling.Dense.Part.collect",
+          "RectangleDoubling.Dense.bands"
+        ],
+        "compile_s": 2.571,
+        "kernel_s": 1.715
+      },
+      {
+        "module": "Finish",
+        "sha256": "289e7fa3a30b807d6df83702035d157e251044c6ee6e9f874ba27f853ed78986",
+        "theorems": [
+          "RectangleDoubling.Dense.finish"
+        ],
+        "compile_s": 1.593,
+        "kernel_s": 1.582
+      },
+      {
+        "module": "Triples",
+        "sha256": "1d93d9b07e0e91064f138e0286ccc1e05bceacbe738b833ffcf894e4bb7cff8f",
+        "theorems": [
+          "RectangleDoubling.Dense.select"
+        ],
+        "compile_s": 1.725,
+        "kernel_s": 1.432
+      },
+      {
+        "module": "Block",
+        "sha256": "35d08bb91fa01fea8b4daf308b314a9d78bc435e7a3105793016c6218c231a2c",
+        "theorems": [
+          "RectangleDoubling.Dense.decode",
+          "RectangleDoubling.Dense.block"
+        ],
+        "compile_s": 2.296,
+        "kernel_s": 1.797
+      },
+      {
+        "module": "Grid",
+        "sha256": "29c03632542f398697290a7db9b22d35ed5ec8663c4774676b4dbcc1bd5f3254",
+        "theorems": [
+          "RectangleDoubling.Dense.row_order",
+          "RectangleDoubling.Dense.earlier",
+          "RectangleDoubling.Dense.core"
+        ],
+        "compile_s": 1.891,
+        "kernel_s": 1.518
+      },
+      {
+        "module": "DenseLower",
+        "sha256": "0a12d04fc4a25a7fbf4c38a3d052d013c0699407861aadaeee0c1de6932c70c3",
+        "theorems": [
+          "RectangleDoubling.Dense.row_bound",
+          "RectangleDoubling.Dense.rows_sum",
+          "RectangleDoubling.Dense.lower"
+        ],
+        "compile_s": 2.275,
+        "kernel_s": 1.543
+      },
+      {
+        "module": "GeometryAudit",
+        "sha256": "a60fe9c98247628f382661446262cf08eb7a11733239ffd21af9a01cf017b994",
+        "theorems": [
+          "RectangleDoubling.Tiling.wall_eq_sharedLength",
+          "RectangleDoubling.doubling_by_edges",
+          "RectangleDoubling.interval_grid",
+          "RectangleDoubling.real_iff_cell",
+          "RectangleDoubling.closed_iff_cell",
+          "RectangleDoubling.ClosedTiling.to_edges",
+          "RectangleDoubling.geometric_doubling",
+          "RectangleDoubling.geometric_extended",
+          "RectangleDoubling.geometric_no_four_in_three"
+        ],
+        "compile_s": 3.118,
+        "kernel_s": 1.55
+      },
+      {
+        "module": "Finite",
+        "sha256": "5d6e7b388b8840a90cc2b4665af8f8849dff615ef6394b90f71622decc876083",
+        "theorems": [
+          "RectangleDoubling.Dense.construct",
+          "RectangleDoubling.Dense.finite"
+        ],
+        "compile_s": 3.011,
+        "kernel_s": 1.523
+      },
+      {
+        "module": "Limit",
+        "sha256": "2dbf1f08f50361aed32acaa9de844c204611b279c546903ca0510cb3dd950a48",
+        "theorems": [
+          "RectangleDoubling.Dense.law"
+        ],
+        "compile_s": 1.617,
+        "kernel_s": 1.597
+      },
+      {
+        "module": "DenseLaw",
+        "sha256": "64e7cfe486f0f9564b3ea7003dbbb1a6586573039aa4b15a496f9e9d88d03938",
+        "theorems": [
+          "RectangleDoubling.Dense.asymptotic"
+        ],
+        "compile_s": 1.523,
+        "kernel_s": 1.621
+      }
+    ]
+  ],
+  "strict_implicits": true,
+  "duration_s": 56.924,
+  "wall_s": 58.098,
+  "queue_wait_s": 0.0,
+  "pass_s": [
+    56.902
+  ],
+  "median_s": 56.902,
+  "worker": "lts-lean-cloud-2"
+}

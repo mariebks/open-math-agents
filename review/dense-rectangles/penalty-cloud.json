@@ -1,0 +1,88 @@
+{
+  "location": "cloud",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "runs": [
+    [
+      {
+        "module": "RectangleDoubling",
+        "sha256": "1dd59ccb36433c54b88168d7927fa6e6a1eca7918a0c772e4487ee4292cfec85",
+        "theorems": [
+          "RectangleDoubling.rectangle_doubling",
+          "RectangleDoubling.doubling_extended",
+          "RectangleDoubling.no_four_in_three"
+        ],
+        "compile_s": 14.3,
+        "kernel_s": 3.102
+      },
+      {
+        "module": "DenseLower",
+        "sha256": "0a12d04fc4a25a7fbf4c38a3d052d013c0699407861aadaeee0c1de6932c70c3",
+        "theorems": [
+          "RectangleDoubling.Dense.row_bound",
+          "RectangleDoubling.Dense.rows_sum",
+          "RectangleDoubling.Dense.lower"
+        ],
+        "compile_s": 2.185,
+        "kernel_s": 1.648
+      },
+      {
+        "module": "RowPrice",
+        "sha256": "6b267f9acdad97267ff2a67188e6ab6755c5fc72d1cf62592f281ee19bb23c3a",
+        "theorems": [
+          "RectangleDoubling.Dense.triangle_pair",
+          "RectangleDoubling.Dense.triangle_cost"
+        ],
+        "compile_s": 1.577,
+        "kernel_s": 1.387
+      },
+      {
+        "module": "Gap",
+        "sha256": "200a1cc07561f4a6f7d5e1b4d3892488b0fe5e3277fabaf1b2850be652a0ed80",
+        "theorems": [
+          "RectangleDoubling.Dense.area_gain",
+          "RectangleDoubling.Dense.area_gap"
+        ],
+        "compile_s": 2.255,
+        "kernel_s": 1.527
+      },
+      {
+        "module": "GeometryAudit",
+        "sha256": "a60fe9c98247628f382661446262cf08eb7a11733239ffd21af9a01cf017b994",
+        "theorems": [
+          "RectangleDoubling.Tiling.wall_eq_sharedLength",
+          "RectangleDoubling.doubling_by_edges",
+          "RectangleDoubling.interval_grid",
+          "RectangleDoubling.real_iff_cell",
+          "RectangleDoubling.closed_iff_cell",
+          "RectangleDoubling.ClosedTiling.to_edges",
+          "RectangleDoubling.geometric_doubling",
+          "RectangleDoubling.geometric_extended",
+          "RectangleDoubling.geometric_no_four_in_three"
+        ],
+        "compile_s": 3.239,
+        "kernel_s": 1.609
+      },
+      {
+        "module": "Penalty",
+        "sha256": "06070ccf84a9df6614770301b21556980f46055c29ffceacb44e549abca8a48d",
+        "theorems": [
+          "RectangleDoubling.Dense.cheap_sum",
+          "RectangleDoubling.Dense.weighted",
+          "RectangleDoubling.Dense.penalty"
+        ],
+        "compile_s": 4.681,
+        "kernel_s": 1.724
+      }
+    ]
+  ],
+  "strict_implicits": true,
+  "duration_s": 39.245,
+  "wall_s": 40.848,
+  "queue_wait_s": 0.0,
+  "pass_s": [
+    39.234
+  ],
+  "median_s": 39.234,
+  "worker": "lts-lean-cloud-2"
+}

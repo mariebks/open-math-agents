@@ -1,0 +1,116 @@
+Lean 4.33.1, both implicit-variable options disabled, one thread per job.
+The cloud driver checked the axiom allowlist and ran kernel replay.
+Allowed axioms are propext, Classical.choice and Quot.sound.
+The analytic formulas in the written notes require separate review.
+
+LIMIT
+RectangleDoubling.lean Parameters.lean Parts.lean Finish.lean Triples.lean Block.lean Grid.lean DenseLower.lean GeometryAudit.lean Finite.lean Limit.lean DenseLaw.lean
+
+RectangleDoubling.lean  1dd59ccb36433c54b88168d7927fa6e6a1eca7918a0c772e4487ee4292cfec85
+  compile 12.542s   replay 3.068s
+  RectangleDoubling.rectangle_doubling
+  RectangleDoubling.doubling_extended
+  RectangleDoubling.no_four_in_three
+
+Parameters.lean  3c0eebc25f4d5ea9e72f45ccf5e77cfd7844bfa45f4ec7c561a8c698c3851eda
+  compile 2.025s   replay 1.769s
+  RectangleDoubling.Dense.parameters
+
+Parts.lean  b7ed8cb85b4833235832fddbcd55007df56e8f0a6a5821cefb8bddcfdf1d7666
+  compile 2.571s   replay 1.715s
+  RectangleDoubling.Dense.Part.join
+  RectangleDoubling.Dense.Part.collect
+  RectangleDoubling.Dense.bands
+
+Finish.lean  289e7fa3a30b807d6df83702035d157e251044c6ee6e9f874ba27f853ed78986
+  compile 1.593s   replay 1.582s
+  RectangleDoubling.Dense.finish
+
+Triples.lean  1d93d9b07e0e91064f138e0286ccc1e05bceacbe738b833ffcf894e4bb7cff8f
+  compile 1.725s   replay 1.432s
+  RectangleDoubling.Dense.select
+
+Block.lean  35d08bb91fa01fea8b4daf308b314a9d78bc435e7a3105793016c6218c231a2c
+  compile 2.296s   replay 1.797s
+  RectangleDoubling.Dense.decode
+  RectangleDoubling.Dense.block
+
+Grid.lean  29c03632542f398697290a7db9b22d35ed5ec8663c4774676b4dbcc1bd5f3254
+  compile 1.891s   replay 1.518s
+  RectangleDoubling.Dense.row_order
+  RectangleDoubling.Dense.earlier
+  RectangleDoubling.Dense.core
+
+DenseLower.lean  0a12d04fc4a25a7fbf4c38a3d052d013c0699407861aadaeee0c1de6932c70c3
+  compile 2.275s   replay 1.543s
+  RectangleDoubling.Dense.row_bound
+  RectangleDoubling.Dense.rows_sum
+  RectangleDoubling.Dense.lower
+
+GeometryAudit.lean  a60fe9c98247628f382661446262cf08eb7a11733239ffd21af9a01cf017b994
+  compile 3.118s   replay 1.55s
+  RectangleDoubling.Tiling.wall_eq_sharedLength
+  RectangleDoubling.doubling_by_edges
+  RectangleDoubling.interval_grid
+  RectangleDoubling.real_iff_cell
+  RectangleDoubling.closed_iff_cell
+  RectangleDoubling.ClosedTiling.to_edges
+  RectangleDoubling.geometric_doubling
+  RectangleDoubling.geometric_extended
+  RectangleDoubling.geometric_no_four_in_three
+
+Finite.lean  5d6e7b388b8840a90cc2b4665af8f8849dff615ef6394b90f71622decc876083
+  compile 3.011s   replay 1.523s
+  RectangleDoubling.Dense.construct
+  RectangleDoubling.Dense.finite
+
+Limit.lean  2dbf1f08f50361aed32acaa9de844c204611b279c546903ca0510cb3dd950a48
+  compile 1.617s   replay 1.597s
+  RectangleDoubling.Dense.law
+
+DenseLaw.lean  64e7cfe486f0f9564b3ea7003dbbb1a6586573039aa4b15a496f9e9d88d03938
+  compile 1.523s   replay 1.621s
+  RectangleDoubling.Dense.asymptotic
+
+PENALTY
+RectangleDoubling.lean DenseLower.lean RowPrice.lean Gap.lean GeometryAudit.lean Penalty.lean
+
+RectangleDoubling.lean  1dd59ccb36433c54b88168d7927fa6e6a1eca7918a0c772e4487ee4292cfec85
+  compile 14.3s   replay 3.102s
+  RectangleDoubling.rectangle_doubling
+  RectangleDoubling.doubling_extended
+  RectangleDoubling.no_four_in_three
+
+DenseLower.lean  0a12d04fc4a25a7fbf4c38a3d052d013c0699407861aadaeee0c1de6932c70c3
+  compile 2.185s   replay 1.648s
+  RectangleDoubling.Dense.row_bound
+  RectangleDoubling.Dense.rows_sum
+  RectangleDoubling.Dense.lower
+
+RowPrice.lean  6b267f9acdad97267ff2a67188e6ab6755c5fc72d1cf62592f281ee19bb23c3a
+  compile 1.577s   replay 1.387s
+  RectangleDoubling.Dense.triangle_pair
+  RectangleDoubling.Dense.triangle_cost
+
+Gap.lean  200a1cc07561f4a6f7d5e1b4d3892488b0fe5e3277fabaf1b2850be652a0ed80
+  compile 2.255s   replay 1.527s
+  RectangleDoubling.Dense.area_gain
+  RectangleDoubling.Dense.area_gap
+
+GeometryAudit.lean  a60fe9c98247628f382661446262cf08eb7a11733239ffd21af9a01cf017b994
+  compile 3.239s   replay 1.609s
+  RectangleDoubling.Tiling.wall_eq_sharedLength
+  RectangleDoubling.doubling_by_edges
+  RectangleDoubling.interval_grid
+  RectangleDoubling.real_iff_cell
+  RectangleDoubling.closed_iff_cell
+  RectangleDoubling.ClosedTiling.to_edges
+  RectangleDoubling.geometric_doubling
+  RectangleDoubling.geometric_extended
+  RectangleDoubling.geometric_no_four_in_three
+
+Penalty.lean  06070ccf84a9df6614770301b21556980f46055c29ffceacb44e549abca8a48d
+  compile 4.681s   replay 1.724s
+  RectangleDoubling.Dense.cheap_sum
+  RectangleDoubling.Dense.weighted
+  RectangleDoubling.Dense.penalty
