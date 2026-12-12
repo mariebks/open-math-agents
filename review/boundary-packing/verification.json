@@ -1,0 +1,169 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "strict_implicits": true,
+  "checks": [
+    [
+      {
+        "module": "Ladder",
+        "sha256": "6c032afe96720ba563b249d6edb70256d28f812e96ccd4759606116a728134c3",
+        "theorems": [
+          "BoundaryPacking.chain_bounded",
+          "BoundaryPacking.chain_power"
+        ],
+        "compile_s": 2.443,
+        "kernel_s": 1.521
+      },
+      {
+        "module": "ChainCoefficients",
+        "sha256": "cabbf575de27c8cc93ba872b21f70ee0c17fec13d907ef74937fd491d6a55f69",
+        "theorems": [
+          "BoundaryPacking.first_chain_bound",
+          "BoundaryPacking.next_chain_bound"
+        ],
+        "compile_s": 2.164,
+        "kernel_s": 1.448
+      },
+      {
+        "module": "PowerIndependence",
+        "sha256": "1ccb69163cd16742b9dcd8448f12b5b5bb7dda48aa1b7afc34b7779f0e602c2c",
+        "theorems": [
+          "BoundaryPacking.rational_valuation_power",
+          "BoundaryPacking.power_independent"
+        ],
+        "compile_s": 1.636,
+        "kernel_s": 1.703
+      },
+      {
+        "module": "ValuationFive",
+        "sha256": "660e11a24052a96e81004b85296d660ed201431122b2cb900beb531d91347e7a",
+        "theorems": [
+          "BoundaryPacking.valuation_five",
+          "BoundaryPacking.power_shift"
+        ],
+        "compile_s": 1.917,
+        "kernel_s": 1.63
+      },
+      {
+        "module": "Join",
+        "sha256": "3c053611dcea15b9bffde0b36635bb91db446ad310843ade7fa4c4c70d813b78",
+        "theorems": [
+          "BoundaryPacking.reverse_chain",
+          "BoundaryPacking.degree_of_floor"
+        ],
+        "compile_s": 1.957,
+        "kernel_s": 1.831
+      },
+      {
+        "module": "Spacing",
+        "sha256": "3d9aa54b232700e5c368e1fc2ffaf549c4f5c1fca92da5beabe802a11688998f",
+        "theorems": [
+          "BoundaryPacking.spacing_parameters",
+          "BoundaryPacking.spacing",
+          "BoundaryPacking.spacing_upper"
+        ],
+        "compile_s": 3.916,
+        "kernel_s": 1.779
+      },
+      {
+        "module": "RoofEstimates",
+        "sha256": "a2f6bba8eb155b90c4df3dcba2e1dd188f0e17a38fc0a6663d3beefcf94d482d",
+        "theorems": [
+          "BoundaryPacking.roofC_pos",
+          "BoundaryPacking.roof_scale",
+          "BoundaryPacking.roof_slope",
+          "BoundaryPacking.roof_bounds",
+          "BoundaryPacking.roof_caps",
+          "BoundaryPacking.roof_strict"
+        ],
+        "compile_s": 3.606,
+        "kernel_s": 1.511
+      }
+    ],
+    [
+      {
+        "module": "RootLength",
+        "sha256": "2c5212f57778839c460d1349e08cc7dc4036db7bcf41925ef256d46025bb7808",
+        "theorems": [
+          "OMA.S_mo_512085.placement_length_of_degree"
+        ],
+        "compile_s": 1.697,
+        "kernel_s": 1.691
+      },
+      {
+        "module": "Spacing",
+        "sha256": "3d9aa54b232700e5c368e1fc2ffaf549c4f5c1fca92da5beabe802a11688998f",
+        "theorems": [
+          "BoundaryPacking.spacing_parameters",
+          "BoundaryPacking.spacing",
+          "BoundaryPacking.spacing_upper"
+        ],
+        "compile_s": 4.073,
+        "kernel_s": 1.637
+      },
+      {
+        "module": "Perturb",
+        "sha256": "561d06f47199fb6ca058af3baa1b6986af214894fdca3c5ddf353e290210dd24",
+        "theorems": [
+          "BoundaryPacking.spacing_perturb"
+        ],
+        "compile_s": 3.289,
+        "kernel_s": 1.509
+      }
+    ],
+    [
+      {
+        "module": "OutputBound",
+        "sha256": "65bcbac97b96f01ab65ab3a14e0d5cba9102ce427a1dde82897c3151e896b0ff",
+        "theorems": [
+          "OMA.S_mo_512085.encoded_output_bound"
+        ],
+        "compile_s": 1.972,
+        "kernel_s": 1.612
+      },
+      {
+        "module": "PowerIndependence",
+        "sha256": "1ccb69163cd16742b9dcd8448f12b5b5bb7dda48aa1b7afc34b7779f0e602c2c",
+        "theorems": [
+          "BoundaryPacking.rational_valuation_power",
+          "BoundaryPacking.power_independent"
+        ],
+        "compile_s": 1.937,
+        "kernel_s": 1.6
+      },
+      {
+        "module": "ValuationFive",
+        "sha256": "660e11a24052a96e81004b85296d660ed201431122b2cb900beb531d91347e7a",
+        "theorems": [
+          "BoundaryPacking.valuation_five",
+          "BoundaryPacking.power_shift"
+        ],
+        "compile_s": 1.788,
+        "kernel_s": 1.695
+      }
+    ],
+    [
+      {
+        "module": "InputSize",
+        "sha256": "462c9e009b063e90c4e4dc71ce9ea96eddc6d7233552bef7938194e65f358175",
+        "theorems": [
+          "OMA.S_mo_512085.RatBound.mono",
+          "OMA.S_mo_512085.RatBound.intCast",
+          "OMA.S_mo_512085.RatBound.natCast",
+          "OMA.S_mo_512085.RatBound.intDiv",
+          "OMA.S_mo_512085.RatBound.intDivNat",
+          "OMA.S_mo_512085.RatBound.neg",
+          "OMA.S_mo_512085.RatBound.inv",
+          "OMA.S_mo_512085.RatBound.add",
+          "OMA.S_mo_512085.RatBound.sub",
+          "OMA.S_mo_512085.RatBound.mul",
+          "OMA.S_mo_512085.RatBound.div",
+          "OMA.S_mo_512085.RatBound.pow",
+          "OMA.S_mo_512085.encoded_input_bound"
+        ],
+        "compile_s": 1.569,
+        "kernel_s": 1.45
+      }
+    ]
+  ]
+}
