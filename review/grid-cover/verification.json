@@ -1,0 +1,56 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "strict_implicits": true,
+  "runs": [
+    [
+      {
+        "module": "GridAlphabet",
+        "sha256": "61cad814176cd7d76ecf7854a438de34bbe846c98dfa1e3ab6482cb88ab60ceb",
+        "theorems": [
+          "GridCover.gap_self",
+          "GridCover.gap_pos_of_ne",
+          "GridCover.Words",
+          "GridCover.cnt",
+          "GridCover.Near",
+          "GridCover.Inside",
+          "GridCover.box_realize",
+          "GridCover.rise_bounds",
+          "GridCover.div_step",
+          "GridCover.rise_step",
+          "GridCover.rise_close",
+          "GridCover.mesh_close",
+          "GridCover.tile_near",
+          "GridCover.face_point",
+          "GridCover.round_gap",
+          "GridCover.round_cell",
+          "GridCover.round_order",
+          "GridCover.round_colors",
+          "GridCover.swap_opposite",
+          "GridCover.swap_step",
+          "GridCover.swap_connected",
+          "GridCover.bd_twice",
+          "GridCover.deg_exact",
+          "GridCover.degree_one",
+          "GridCover.line_diff",
+          "GridCover.line_other",
+          "GridCover.total_zero",
+          "GridCover.total_sum",
+          "GridCover.total_diff_zero",
+          "GridCover.deg_vanish",
+          "GridCover.total_update",
+          "GridCover.hex",
+          "GridCover.tile_bound",
+          "GridCover.alphabet_bound",
+          "GridCover.additive_bound",
+          "GridCover.freq_words",
+          "GridCover.freq_sum",
+          "GridCover.count_sum",
+          "GridCover.slice_bound"
+        ],
+        "compile_s": 4.861,
+        "kernel_s": 1.917
+      }
+    ]
+  ]
+}
