@@ -1,0 +1,81 @@
+{
+  "projection": {
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "strict_implicits": true,
+    "runs": [
+      [
+        {
+          "module": "Defects",
+          "sha256": "2990daaa1e6037d45b442199d86d9d2c47652574cd8b955daf54316984e6c075",
+          "theorems": [
+            "DominoGrid.thin_cover",
+            "DominoGrid.charge_intervals",
+            "DominoGrid.round_trip",
+            "DominoGrid.levels",
+            "DominoGrid.strands",
+            "DominoGrid.quadratic"
+          ],
+          "compile_s": 1.986,
+          "kernel_s": 1.692
+        }
+      ]
+    ]
+  },
+  "reduction": {
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "strict_implicits": true,
+    "runs": [
+      [
+        {
+          "module": "OMAStatements.S_mo_509392",
+          "sha256": "ea0c216e6d100df78eecbf08065b1c7ace394cc61978e0d91c0dad3b2caed5b0",
+          "theorems": [
+            "OMA.S_mo_509392.respectingPath"
+          ],
+          "compile_s": 1.208,
+          "kernel_s": 1.306
+        },
+        {
+          "module": "Reduction",
+          "sha256": "00a6e4c72851774e18fe633a4a21af1699117d9caa935ae097fa08f35d186fd2",
+          "theorems": [
+            "OMA.R_mo_509392_R2.last_mark",
+            "OMA.R_mo_509392_R2.spiral_step",
+            "OMA.R_mo_509392_R2.spiral",
+            "OMA.R_mo_509392_R2.directed_respects",
+            "OMA.R_mo_509392_R2.nearby",
+            "OMA.R_mo_509392_R2.trim_infix",
+            "OMA.R_mo_509392_R2.trim_edge",
+            "OMA.R_mo_509392_R2.trim_mem",
+            "OMA.R_mo_509392_R2.trim",
+            "OMA.R_mo_509392_R2.absorb",
+            "OMA.R_mo_509392_R2.main"
+          ],
+          "compile_s": 2.294,
+          "kernel_s": 1.673
+        },
+        {
+          "module": "Guarded",
+          "sha256": "76946fd801a8780ba0dca774772c821e4296b6a2e9d30a3f98bcfe28118fd399",
+          "theorems": [
+            "OMA.R_mo_509392_R2.last_mark",
+            "OMA.R_mo_509392_R2.spiral_step",
+            "OMA.R_mo_509392_R2.spiral",
+            "OMA.R_mo_509392_R2.directed_respects",
+            "OMA.R_mo_509392_R2.nearby",
+            "OMA.R_mo_509392_R2.trim_infix",
+            "OMA.R_mo_509392_R2.trim_edge",
+            "OMA.R_mo_509392_R2.trim_mem",
+            "OMA.R_mo_509392_R2.trim",
+            "OMA.R_mo_509392_R2.absorb",
+            "OMA.R_mo_509392_R2.main"
+          ],
+          "compile_s": 4.428,
+          "kernel_s": 1.831
+        }
+      ]
+    ]
+  }
+}
