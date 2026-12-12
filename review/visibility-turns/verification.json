@@ -1,0 +1,105 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "strict_implicits": true,
+  "runs": [
+    [
+      {
+        "module": "Transfer",
+        "sha256": "404ad6aa7fb10460ad56ba66d2cf86874a10fa44bfa10f6ec3251d6f36cadd96",
+        "theorems": [
+          "VisibilityTurns.det",
+          "VisibilityTurns.hidden",
+          "VisibilityTurns.turn",
+          "VisibilityTurns.small_det",
+          "VisibilityTurns.skip_three",
+          "VisibilityTurns.large_det",
+          "VisibilityTurns.det_neg",
+          "VisibilityTurns.transfer"
+        ],
+        "compile_s": 1.643,
+        "kernel_s": 1.546
+      },
+      {
+        "module": "Crossing",
+        "sha256": "75b444ce7ce1e158b0523fb70646e4a93e63e2701b3bbd258a9a72d2f7c7b8d1",
+        "theorems": [
+          "VisibilityTurns.joint",
+          "VisibilityTurns.common",
+          "VisibilityTurns.short_code",
+          "VisibilityTurns.shared",
+          "VisibilityTurns.separated",
+          "VisibilityTurns.no_crossing_three_five"
+        ],
+        "compile_s": 2.782,
+        "kernel_s": 1.894
+      },
+      {
+        "module": "Five",
+        "sha256": "b25db447997a6959b0938efbac1ed81f6227197ea859e4b33d83319948e189e6",
+        "theorems": [
+          "VisibilityTurns.primitive",
+          "VisibilityTurns.primitive_rev",
+          "VisibilityTurns.joint_rev",
+          "VisibilityTurns.near_code",
+          "VisibilityTurns.five_block",
+          "VisibilityTurns.Chain",
+          "VisibilityTurns.transfer_five"
+        ],
+        "compile_s": 1.512,
+        "kernel_s": 1.531
+      },
+      {
+        "module": "Corner",
+        "sha256": "9df23a3416eeed4892023442ad411a8ed4848a3fe9732b0196ea5df234431616",
+        "theorems": [
+          "VisibilityTurns.scale",
+          "VisibilityTurns.bridge",
+          "VisibilityTurns.det_sub_scale",
+          "VisibilityTurns.pass",
+          "VisibilityTurns.corner"
+        ],
+        "compile_s": 1.284,
+        "kernel_s": 1.344
+      },
+      {
+        "module": "Peak",
+        "sha256": "ad9c588ee064ee4c3242ab07a157ec6f32e4f25f259eb0de44b9d44a7f221263",
+        "theorems": [
+          "VisibilityTurns.positive_peak",
+          "VisibilityTurns.peaks_both_sides",
+          "VisibilityTurns.three_peaks"
+        ],
+        "compile_s": 1.573,
+        "kernel_s": 1.471
+      },
+      {
+        "module": "Count",
+        "sha256": "4d0f8fc24322013989536cd686044b69ee1dc683bd78707210e5a3f8429e6934",
+        "theorems": [
+          "VisibilityTurns.charge",
+          "VisibilityTurns.pay",
+          "VisibilityTurns.count",
+          "VisibilityTurns.Frame",
+          "VisibilityTurns.Frame.local_bound",
+          "VisibilityTurns.Frame.size",
+          "VisibilityTurns.Frame.peak_strict",
+          "VisibilityTurns.Frame.ears"
+        ],
+        "compile_s": 1.46,
+        "kernel_s": 1.633
+      },
+      {
+        "module": "Budget",
+        "sha256": "d638b9347df782991b280ad4a25ab50b972a625633abcbd4439fda350102cfa3",
+        "theorems": [
+          "VisibilityTurns.inserted",
+          "VisibilityTurns.deep",
+          "VisibilityTurns.Frame.twenty_one"
+        ],
+        "compile_s": 1.323,
+        "kernel_s": 1.42
+      }
+    ]
+  ]
+}
