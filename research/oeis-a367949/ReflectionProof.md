@@ -1,6 +1,6 @@
 # A greedy walk with square sums of distinct prime factors
 
-*Research draft, 12 December 2026. The [companion Lean file](Walk.lean) verifies the greedy and reflection lemmas. The rest of this argument is a proposed proof for review.*
+*Research draft, 12 December 2026. [Walk.lean](Walk.lean) verifies the greedy and reflection lemmas. [Complete.lean](Complete.lean) verifies the corrected square-completion identity and its prime representation estimate. The formal version needs only the large and polynomial prime ranges. The two Lean files are standalone. The full theorem is proposed here for review.*
 
 ## Statement and method
 
@@ -48,13 +48,17 @@ Our elementary prime supply is $\pi(2^j)\ge2^j/j-1$ for $j\ge3$, via the central
 
 Use a parameter $Y=2^n$, with $n$ a large integer. Suppose a collection of products has a common prime sum $D_0=Y^{1+o(1)}$, with prime supports confined to the following ranges. The large primes are in $[Y/n^3,Y]$, and the other primes are either at most $n^B$ for a fixed $B$, or in $[Y^\gamma/n^3,Y^\gamma]$ with a fixed $0<\gamma<1/10$. There is one common additional multiplier of size $\le Y^3$ supported on new primes which completes the sum to a square. We can also avoid any prescribed $n^{O(1)}$ individual primes.
 
-Indeed take $b$ a sufficiently large constant times $\log n$ in the first lemma. Forbid all primes at most $n^B$ and the prescribed primes. The resulting primes are still below $Y^\gamma/n^3$. Their entire product is at most $2^{12b^{11}}=Y^{o(1)}$, and their subset sums include $[a,a+n^{60}]$. Choose $u$ with $u^{251}\sim(2/3)\sqrt{D_0}$, set $D=u^{400}$ and take $h=\lfloor\sqrt{D_0+a+2D}\rfloor$. Then $D=Y^{400/502+o(1)}$ and $u^{251}\le h\le2u^{251}$. We can take disjoint prime pools $P',Q'\subset[D/n^3,D]$, each of size at least $D/n^2$, outside the prescribed primes. Apply the second lemma with $l=n$, $P=D-P'$, $Q=D-Q'$ and
+Indeed take $b$ a sufficiently large constant times $\log n$ in the first lemma. Forbid all primes at most $n^B$ and the prescribed primes. The resulting primes are still below $Y^\gamma/n^3$. Their entire product is at most $2^{12b^{11}}=Y^{o(1)}$, and their subset sums include $[a,a+n^{60}]$. Choose the integer $u$ by $u^{502}\le D_0/2<(u+1)^{502}$, set $D=u^{400}$ and take $h=\lfloor\sqrt{D_0+a-2D}\rfloor$. Then $D=Y^{400/502+o(1)}$ and $u^{251}\le h\le2u^{251}$. We can take disjoint prime pools $P',Q'\subset[D/n^3,D]$, each of size at least $D/n^2$, outside the prescribed primes. Apply the second lemma with $l=n$, $P=D-P'$, $Q=D-Q'$ and
 
 $$
-y=2D+n^{60}-1+h^2-D_0-a=4D+o(D).
+y=2D+n^{60}-1+D_0+a-h^2=4D+o(D).
 $$
 
-Then $D_0+(a+n^{60}-1-v)+(D-p)+(D-q)=(h+i)^2$. Use a subset for the parenthesized adjustment and the two pool primes. This proves the assertion.
+Indeed $0\le D_0+a-2D-h^2<2h+1=o(D)$. The equation $2hi+i^2+p+q+v=y$ now gives
+$$
+(h+i)^2=h^2+y-p-q-v=D_0+(a+n^{60}-1-v)+(D-p)+(D-q).
+$$
+Use a subset for the parenthesized adjustment and the two pool primes. This proves the assertion. In the first draft the signs of the square offset were reversed. The corrected choice of $h$ and $y$ is verified as `Mirror.square_center` and `Mirror.complete_square` in the companion file. There the optional intermediate range $[Y^\gamma/n^3,Y^\gamma]$ is absent. The lower cutoff on the two complementary prime pools in this manuscript takes care of that range.
 
 For small denominators put $J=\lfloor(\log n)^{1/3}\rfloor$ and $L=J!$. There is a sample $S_0$ on $[L,Y]\cap\mathcal S$ uniform modulo $L$. For each integer $t$ in $[L,2L)$ apply the first lemma with $b=\lceil\log_2(4L)\rceil$, avoiding the prime divisors of $tL$. Some subset has sum $w$ with $s(t)+w$ square, since $s(t)\le 2L$ and the interval is much longer than the gap to the next square. For that subset's product $d$ use $t d^{\varphi(L)}$. This preserves the residue by Euler's theorem. Its logarithm is $O(L(\log L)^{11})=n^{o(1)}$ since $L=n^{o(1)}$. Take the uniform sample over these choices. As $L\to\infty$ it gives the required initial omission.
 
