@@ -1,0 +1,28 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "location": "cloud",
+  "strict_implicits": true,
+  "runs": [
+    [
+      {
+        "module": "BinaryOrthogonal",
+        "sha256": "c52ab076242be17b149ffaba440f394f3fa6b94384433e6995c03b7fe5dd6362",
+        "theorems": [
+          "BinaryOrthogonal.Good.pair",
+          "BinaryOrthogonal.rank_eval",
+          "BinaryOrthogonal.preliminary",
+          "BinaryOrthogonal.sharp",
+          "BinaryOrthogonal.upper",
+          "BinaryOrthogonal.lower",
+          "BinaryOrthogonal.main",
+          "BinaryOrthogonal.largest_size"
+        ],
+        "compile_s": 9.457,
+        "kernel_s": 2.006,
+        "lean_output": "'BinaryOrthogonal.Good.pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryOrthogonal.rank_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryOrthogonal.preliminary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryOrthogonal.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryOrthogonal.upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryOrthogonal.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryOrthogonal.main' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryOrthogonal.largest_size' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    ]
+  ],
+  "verification": "Lean -j 1 with both implicit options disabled. Axiom allowlist passed. leanchecker --verbose replayed BinaryOrthogonal."
+}
