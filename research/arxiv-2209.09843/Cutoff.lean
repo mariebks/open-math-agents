@@ -1,0 +1,1228 @@
+import Mathlib.Algebra.Polynomial.Monic
+import Mathlib.Algebra.Polynomial.Coeff
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Finset.Max
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Finset.NatAntidiagonal
+import Mathlib.Data.Multiset.Fintype
+import Mathlib.RingTheory.AdjoinRoot
+import Mathlib.RingTheory.Polynomial.RationalRoot
+import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+
+/-!
+# A quantitative obstruction for the unfair-dice conjecture
+
+The problem is Letac's conjecture in arXiv:2209.09843, Conjecture 1.2.
+For the predecessor map and the bound m < 1/(2+a), see twinheterodox,
+https://hexagonmath.org/pdf/2612.00755, Proposition 6. Restricting the
+map to the interval from its first iterate to its second gives a different
+bound, 2m ≤ 1-a+a², and consequently m² - 3m + 1 ≥ 0.
+-/
+
+namespace OMA.S_arxiv_2209_09843
+
+open Polynomial
+
+/-- All coefficients of `f` are `0` or `1`. -/
+def ZeroOne (f : ℝ[X]) : Prop := ∀ i, f.coeff i = 0 ∨ f.coeff i = 1
+
+end OMA.S_arxiv_2209_09843
+
+namespace Dice
+open Finset Polynomial OMA.S_arxiv_2209_09843
+
+/-- On the interval between the first two iterates of 1, the decreasing
+affine map is a self-map whose image misses the left endpoint. -/
+theorem escape (a : ℝ) (ha : 0 < a) (ha' : a < 1)
+    (V : Finset ℝ) (hV : 1 - a ∈ V) :
+    ∃ w ∈ V, 1 - a ≤ w ∧ w ≤ 1 - a + a^2 ∧ 1 - a*w ∉ V := by
+  classical
+  let W := V.filter (fun w => 1 - a ≤ w ∧ w ≤ 1 - a + a^2)
+  let f := fun w : ℝ => 1 - a*w
+  have start : 1 - a ∈ W := mem_filter.mpr ⟨hV, le_rfl, by linarith [sq_nonneg a]⟩
+  have lower : ∀ w ∈ W, 1 - a < f w := by
+    intro w hw
+    have hw₁ := (mem_filter.mp hw).2.2
+    have strict : w < 1 := by nlinarith
+    dsimp [f]
+    nlinarith
+  by_contra! h
+  have closed : Set.MapsTo f (W : Set ℝ) W := by
+    intro w hw
+    obtain ⟨hw₀,hw₁,hw₂⟩ := mem_filter.mp (show w ∈ W from hw)
+    refine mem_filter.mpr ⟨h w hw₀ hw₁ hw₂, (lower w hw).le, ?_⟩
+    dsimp [f]
+    nlinarith
+  have inj : Set.InjOn f (W : Set ℝ) := by
+    intro w _ z _ hz
+    dsimp [f] at hz
+    exact mul_left_cancel₀ ha.ne' (show a*w = a*z by linarith)
+  obtain ⟨w,hw,eq⟩ := Finset.surjOn_of_injOn_of_card_le f closed inj le_rfl start
+  exact (lower w hw).ne eq.symm
+
+theorem weight_bound (a m : ℝ) (ha : 0 < a) (ha' : a < 1)
+    (V : Finset ℝ) (hV : 1 - a ∈ V) (hm : ∀ v ∈ V, m ≤ v)
+    (hma : m ≤ a) (step : ∀ w ∈ V, 1 - a*w ∈ V ∨ 2*m ≤ 1 - a*w) :
+    2*m ≤ 1 - a + a^2 ∧ 0 ≤ m^2 - 3*m + 1 := by
+  obtain ⟨w, hw, lo, _, missing⟩ := escape a ha ha' V hV
+  have bound := (step w hw).resolve_left missing
+  have main : 2*m ≤ 1 - a + a^2 := by nlinarith
+  refine ⟨main, ?_⟩
+  nlinarith [mul_nonneg (sub_nonneg.mpr hma) (sub_nonneg.mpr (hm _ hV))]
+
+
+-- Coefficient facts from the proved helpers in the accepted R2 reduction.
+-- Source: https://github.com/lefttosolve2/open-math-agents/blob/c09ffbc500fa8680d3ab452df2485ec9079f6324/reductions/arxiv-2209.09843.R2.lean#L27-L68 (via LTS Wiki)
+private theorem sum_on_fiber (p q : ℝ[X]) (n : ℕ) :
+    (p * q).coeff n = ∑ a ∈ (antidiagonal n).filter (fun z => z.1 ∈ p.support ∧ z.2 ∈ q.support),
+      p.coeff a.1 * q.coeff a.2 := by
+  rw [coeff_mul, Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro a _
+  by_cases h : a.1 ∈ p.support ∧ a.2 ∈ q.support
+  · simp [h]
+  · rw [if_neg h]
+    by_cases hp : a.1 ∈ p.support
+    · have hq : q.coeff a.2 = 0 := by simpa using (fun hq => h ⟨hp, hq⟩ : a.2 ∉ q.support)
+      simp [hq]
+    · have hz : p.coeff a.1 = 0 := by simpa using hp
+      simp [hz]
+
+private theorem term_le {p q : ℝ[X]} (pp : ∀ i, 0 ≤ p.coeff i) (qp : ∀ j, 0 ≤ q.coeff j)
+    (i j : ℕ) : p.coeff i * q.coeff j ≤ (p * q).coeff (i + j) := by
+  rw [coeff_mul]
+  exact Finset.single_le_sum (f := fun pair : ℕ × ℕ => p.coeff pair.1 * q.coeff pair.2)
+    (fun pair _ => mul_nonneg (pp _) (qp _)) (by simp : (i,j) ∈ antidiagonal (i+j))
+
+private theorem coeff_bound {p q : ℝ[X]} (mq : q.Monic) (pp : ∀ i, 0 ≤ p.coeff i)
+    (qp : ∀ j, 0 ≤ q.coeff j) (binary : ZeroOne (p * q)) (i : ℕ) : p.coeff i ≤ 1 := by
+  have bound := term_le pp qp i q.natDegree
+  have lead : q.coeff q.natDegree = 1 := mq
+  rw [lead, mul_one] at bound
+  rcases binary (i + q.natDegree) with zero | one <;> linarith
+
+private theorem coeff_pos_of_mem {p : ℝ[X]} (pos : ∀ n, 0 ≤ p.coeff n)
+    {i : ℕ} (hi : i ∈ p.support) : 0 < p.coeff i :=
+  lt_of_le_of_ne (pos _) (Polynomial.mem_support_iff.mp hi).symm
+
+private theorem one_at_sum {p q : ℝ[X]} (pp : ∀ i, 0 ≤ p.coeff i) (qp : ∀ j, 0 ≤ q.coeff j)
+    (binary : ZeroOne (p * q)) {i j : ℕ} (hi : i ∈ p.support) (hj : j ∈ q.support) :
+    (p * q).coeff (i + j) = 1 := by
+  rcases binary (i + j) with zero | one
+  · have positive := (mul_pos (coeff_pos_of_mem pp hi) (coeff_pos_of_mem qp hj)).trans_le (term_le pp qp i j)
+    linarith
+  · exact one
+
+variable {p q : ℝ[X]} {i j u v : ℕ}
+
+/-- All representations of i+j on the support except the specified one. -/
+noncomputable def mates (p q : ℝ[X]) (i j : ℕ) : Finset (ℕ × ℕ) :=
+  ((antidiagonal (i+j)).filter (fun z => z.1 ∈ p.support ∧ z.2 ∈ q.support)).erase (i,j)
+
+lemma mem_mates : (u,v) ∈ mates p q i j ↔
+    u ∈ p.support ∧ v ∈ q.support ∧ u + v = i + j ∧ u ≠ i := by
+  simp only [mates, mem_erase, mem_filter, Finset.mem_antidiagonal, ne_eq, Prod.mk.injEq]
+  constructor
+  · rintro ⟨hd,hs,hu,hv⟩
+    exact ⟨hu,hv,hs,fun h => hd ⟨h, by omega⟩⟩
+  · rintro ⟨hu,hv,hs,hd⟩
+    exact ⟨fun h => hd h.1,hs,hu,hv⟩
+
+/-- The polynomial assumptions of the conjecture. -/
+structure Uniform (p q : ℝ[X]) : Prop where
+  mp : p.Monic
+  mq : q.Monic
+  pp : ∀ n, 0 ≤ p.coeff n
+  qp : ∀ n, 0 ≤ q.coeff n
+  binary : ZeroOne (p*q)
+
+variable (h : Uniform p q)
+include h
+
+theorem sum_mates (hi : i ∈ p.support) (hj : j ∈ q.support) :
+    ∑ z ∈ mates p q i j, p.coeff z.1 * q.coeff z.2 = 1 - p.coeff i * q.coeff j := by
+  rw [eq_sub_iff_add_eq]
+  have total := one_at_sum h.pp h.qp h.binary hi hj
+  rw [sum_on_fiber] at total
+  exact (sum_erase_add _ (fun z : ℕ × ℕ => p.coeff z.1 * q.coeff z.2)
+    (mem_filter.mpr ⟨by simp, hi, hj⟩)).trans total
+
+theorem mate_le (hi : i ∈ p.support) (hj : j ∈ q.support) (hz : (u,v) ∈ mates p q i j) :
+    p.coeff u * q.coeff v ≤ 1 - p.coeff i * q.coeff j := by
+  rw [← sum_mates h hi hj]
+  exact single_le_sum (f := fun z : ℕ × ℕ => p.coeff z.1 * q.coeff z.2)
+    (fun z _ => mul_nonneg (h.pp _) (h.qp _)) hz
+
+theorem exists_mate (hi : i ∈ p.support) (hj : j ∈ q.support)
+    (small : p.coeff i * q.coeff j < 1) : ∃ u v, (u,v) ∈ mates p q i j := by
+  have total := sum_mates h hi hj
+  by_cases he : mates p q i j = ∅
+  · rw [he, sum_empty] at total
+    linarith
+  · obtain ⟨⟨u,v⟩,huv⟩ := nonempty_iff_ne_empty.mpr he
+    exact ⟨u,v,huv⟩
+
+omit h in
+lemma leading_mem {f : ℝ[X]} (hf : f.Monic) : f.natDegree ∈ f.support := by
+  exact Polynomial.mem_support_iff.mpr (by rw [hf.coeff_natDegree]; exact one_ne_zero)
+
+omit h in
+lemma weight_mem {f : ℝ[X]} {k : ℕ} (hk : 0 < f.coeff k) : k ∈ f.support :=
+  Polynomial.mem_support_iff.mpr hk.ne'
+
+/-- Exactly one positive coefficient is below 1 on the first die. -/
+structure Single (p : ℝ[X]) (i : ℕ) : Prop where
+  pos : 0 < p.coeff i
+  lt : p.coeff i < 1
+  full : ∀ u ∈ p.support, u ≠ i → p.coeff u = 1
+
+theorem step (s : Single p i) (m : ℝ) (hm : ∀ j ∈ q.support, m ≤ q.coeff j)
+    (hj : j ∈ q.support) :
+    1 - p.coeff i * q.coeff j ∈ q.support.image q.coeff ∨ 2*m ≤ 1 - p.coeff i * q.coeff j := by
+  have hi := weight_mem s.pos
+  have bq := coeff_bound h.mp h.qp h.pp (by simpa [mul_comm] using h.binary) j
+  have small : p.coeff i * q.coeff j < 1 :=
+    lt_of_le_of_lt (by simpa using mul_le_mul_of_nonneg_left bq s.pos.le) s.lt
+  obtain ⟨u,v,hz⟩ := exists_mate h hi hj small
+  have hz' := mem_mates.mp hz
+  have total := sum_mates h hi hj
+  by_cases hs : (mates p q i j).card = 1
+  · obtain ⟨z,he⟩ := card_eq_one.mp hs
+    rw [he, mem_singleton] at hz
+    subst z
+    rw [he, sum_singleton] at total
+    change p.coeff u * q.coeff v = _ at total
+    rw [s.full u hz'.1 hz'.2.2.2, one_mul] at total
+    exact Or.inl (mem_image.mpr ⟨v,hz'.2.1,total⟩)
+  · have two : 2 ≤ (mates p q i j).card := by
+      have pos := card_pos.mpr ⟨_,hz⟩
+      omega
+    right
+    by_cases nonneg : 0 ≤ m
+    case neg => linarith
+    rw [← total]
+    calc
+      2*m ≤ ((mates p q i j).card : ℝ)*m := by
+        exact mul_le_mul_of_nonneg_right (by exact_mod_cast two) nonneg
+      _ = ∑ _z ∈ mates p q i j, m := by simp
+      _ ≤ _ := by
+        apply sum_le_sum
+        rintro ⟨x,y⟩ hxy
+        obtain ⟨hx,hy,_,hxi⟩ := mem_mates.mp hxy
+        change m ≤ p.coeff x * q.coeff y
+        rw [s.full x hx hxi, one_mul]
+        exact hm y hy
+
+
+/-- The greatest proper weight index on the right adds to the top index
+on the left to give precisely the exceptional index plus the top right index. -/
+theorem upper_complement (s : Single p i) :
+    ∃ j ∈ q.support, p.natDegree + j = i + q.natDegree ∧ q.coeff j = 1 - p.coeff i ∧
+      ∀ v ∈ q.support, q.coeff v < 1 → v ≤ j := by
+  classical
+  have hi := weight_mem s.pos
+  have hp := leading_mem h.mp
+  have hq := leading_mem h.mq
+  have small : p.coeff i * q.coeff q.natDegree < 1 := by
+    rw [h.mq.coeff_natDegree, mul_one]
+    exact s.lt
+  let B := q.support.filter (fun z => q.coeff z < 1)
+  have into : ∀ x y, (x,y) ∈ mates p q i q.natDegree → y ∈ B := by
+    intro x y hz
+    obtain ⟨hx,hy,_,hne⟩ := mem_mates.mp hz
+    have bound := mate_le h hi hq hz
+    rw [s.full x hx hne, one_mul, h.mq.coeff_natDegree, mul_one] at bound
+    exact mem_filter.mpr ⟨hy,by linarith [s.pos]⟩
+  obtain ⟨u,v,hz⟩ := exists_mate h hi hq small
+  have hB : B.Nonempty := ⟨v, into u v hz⟩
+  let j := B.max' hB
+  have hjB : j ∈ B := B.max'_mem hB
+  obtain ⟨hj,smallj⟩ := mem_filter.mp hjB
+  have hmax : ∀ x ∈ B, x ≤ j := fun x hx => B.le_max' x hx
+  have le : p.natDegree + j ≤ i + q.natDegree := by
+    obtain ⟨x,y,hxy⟩ := exists_mate h hp hj (by rwa [h.mp.coeff_natDegree, one_mul])
+    obtain ⟨hx,hy,eq,ne⟩ := mem_mates.mp hxy
+    have hx' := le_natDegree_of_ne_zero (Polynomial.mem_support_iff.mp hx)
+    by_cases xi : x = i
+    · have hy' := le_natDegree_of_ne_zero (Polynomial.mem_support_iff.mp hy)
+      omega
+    · have b := mate_le h hp hj hxy
+      rw [s.full x hx xi, one_mul, h.mp.coeff_natDegree, one_mul] at b
+      have yj := hmax y (mem_filter.mpr ⟨hy,by linarith [coeff_pos_of_mem h.qp hj]⟩)
+      omega
+  have uniq : ∀ x y, (x,y) ∈ mates p q i q.natDegree → x = p.natDegree ∧ y = j := by
+    intro x y hxy
+    obtain ⟨hx,_,eq,_⟩ := mem_mates.mp hxy
+    have hx' := le_natDegree_of_ne_zero (Polynomial.mem_support_iff.mp hx)
+    have hy' := hmax y (into x y hxy)
+    omega
+  obtain ⟨rfl,rfl⟩ := uniq u v hz
+  have single : mates p q i q.natDegree = {(p.natDegree,j)} := by
+    ext ⟨x,y⟩
+    rw [mem_singleton]
+    exact ⟨fun hxy => Prod.ext (uniq x y hxy).1 (uniq x y hxy).2, fun e => e.symm ▸ hz⟩
+  have tot := sum_mates h hi hq
+  rw [single, sum_singleton] at tot
+  change p.coeff p.natDegree * q.coeff j = _ at tot
+  rw [h.mp.coeff_natDegree, one_mul, h.mq.coeff_natDegree, mul_one] at tot
+  exact ⟨j,hj,(mem_mates.mp hz).2.2.1,tot, fun v hv lt => hmax v (mem_filter.mpr ⟨hv,lt⟩)⟩
+
+/-- A second full coefficient on the left gives a weight at most the
+exceptional coefficient on the right. -/
+theorem small_companion (s : Single p i) :
+    ∃ v ∈ q.support, q.coeff v ≤ p.coeff i := by
+  have hi := weight_mem s.pos
+  have hq := leading_mem h.mq
+  have hr : q.support.Nonempty := ⟨_,hq⟩
+  let r := q.support.min' hr
+  have hr' : r ∈ q.support := q.support.min'_mem hr
+  have bq := coeff_bound h.mp h.qp h.pp (by simpa [mul_comm] using h.binary) r
+  have small : p.coeff i * q.coeff r < 1 :=
+    lt_of_le_of_lt (by simpa using mul_le_mul_of_nonneg_left bq s.pos.le) s.lt
+  obtain ⟨l,y,hly⟩ := exists_mate h hi hr' small
+  obtain ⟨hl,hy,ly,ne⟩ := mem_mates.mp hly
+  have ry : r ≤ y := q.support.min'_le y hy
+  have hi' := le_natDegree_of_ne_zero (Polynomial.mem_support_iff.mp hi)
+  have lk : p.natDegree ≠ l := by omega
+  have full := s.full l hl ne
+  obtain ⟨j,hj,eq,w,_⟩ := upper_complement h s
+  obtain ⟨u,v,hz⟩ := exists_mate h hl hj (by rw [full,one_mul,w]; linarith [s.pos])
+  obtain ⟨hu,hv,uv,_⟩ := mem_mates.mp hz
+  have ne' : u ≠ i := by
+    intro hui
+    have bad : (p.natDegree,v) ∈ mates p q l q.natDegree :=
+      mem_mates.mpr ⟨leading_mem h.mp,hv,by omega,lk⟩
+    have b := mate_le h hl hq bad
+    rw [h.mp.coeff_natDegree, one_mul, full, h.mq.coeff_natDegree] at b
+    linarith [coeff_pos_of_mem h.qp hv]
+  have b := mate_le h hl hj hz
+  rw [s.full u hu ne', one_mul, full, one_mul, w] at b
+  exact ⟨v,hv,by linarith⟩
+
+
+/-- Any common lower bound for the positive weights must satisfy both
+the affine-orbit inequality and the sharper universal quadratic bound. -/
+theorem bound_of_single (s : Single p i) (m : ℝ) (hm : ∀ j ∈ q.support, m ≤ q.coeff j) :
+    2*m ≤ 1 - p.coeff i + (p.coeff i)^2 ∧ m ≤ (3 - Real.sqrt 5)/2 := by
+  obtain ⟨j,hj,_,w,_⟩ := upper_complement h s
+  obtain ⟨v,hv,small⟩ := small_companion h s
+  have hma := (hm v hv).trans small
+  have hw : 1 - p.coeff i ∈ q.support.image q.coeff := mem_image.mpr ⟨j,hj,w⟩
+  obtain ⟨strong,quad⟩ := weight_bound (p.coeff i) m s.pos s.lt
+      (q.support.image q.coeff) hw (by
+        intro y hy
+        obtain ⟨k,hk,rfl⟩ := mem_image.mp hy
+        exact hm k hk) hma (by
+        intro y hy
+        obtain ⟨k,hk,rfl⟩ := mem_image.mp hy
+        exact step h s m hm hk)
+  refine ⟨strong,?_⟩
+  have sq : (Real.sqrt 5)^2 = 5 := Real.sq_sqrt (by norm_num)
+  have hb : m ≤ 1 := hma.trans s.lt.le
+  by_contra! bad
+  have h1 : 0 < Real.sqrt 5 - (3 - 2*m) := by linarith
+  have h2 : 0 < Real.sqrt 5 + (3 - 2*m) := by linarith [Real.sqrt_nonneg (5 : ℝ)]
+  nlinarith [mul_pos h1 h2]
+
+omit h in
+/-- Letac's polynomial setting with exactly one exceptional coefficient
+on the first factor. There is a positive coefficient at most (3-√5)/2
+on the second factor and at most (1-a+a²)/2 for that exceptional a. -/
+theorem one_exceptional_weight (P Q : ℝ[X]) (mp : P.Monic) (mq : Q.Monic)
+    (pp : ∀ n, 0 ≤ P.coeff n) (qp : ∀ n, 0 ≤ Q.coeff n) (binary : ZeroOne (P*Q))
+    (k : ℕ) (pos : 0 < P.coeff k) (lt : P.coeff k < 1)
+    (full : ∀ u ∈ P.support, u ≠ k → P.coeff u = 1) :
+    ∃ j, 0 < Q.coeff j ∧ Q.coeff j ≤ (1 - P.coeff k + (P.coeff k)^2)/2 ∧
+      Q.coeff j ≤ (3 - Real.sqrt 5)/2 := by
+  have nonempty : Q.support.Nonempty := ⟨_,leading_mem mq⟩
+  obtain ⟨j,hj,minimal⟩ := exists_min_image Q.support Q.coeff nonempty
+  have hu : Uniform P Q := ⟨mp,mq,pp,qp,binary⟩
+  have hs : Single P k := ⟨pos,lt,full⟩
+  obtain ⟨first,second⟩ := bound_of_single hu hs (Q.coeff j) minimal
+  exact ⟨j, coeff_pos_of_mem qp hj, by linarith, second⟩
+
+def parents (D V : Finset ℤ) (z : ℤ) : Finset ℤ := V.filter (fun x => z - x ∈ D)
+def children (D V : Finset ℤ) (x : ℤ) : Finset ℤ := V.filter (fun z => z - x ∈ D)
+
+noncomputable def low (V : Finset ℤ) (w : ℤ → ℝ) :=
+  V.filter (fun x => w x < 1/2)
+noncomputable def high (V : Finset ℤ) (w : ℤ → ℝ) :=
+  V.filter (fun x => 1/2 < w x ∧ w x < 1)
+
+structure Frame (D V : Finset ℤ) (w : ℤ → ℝ) (a m : ℝ) : Prop where
+  oneThird : 1/3 < m
+  ma : m ≤ a
+  mb : m ≤ 1-a
+  gap : 1/2 < m + a*m
+  nh : a ≠ 1/2
+  supp : ∀ z, z ∈ V ↔ w z ≠ 0
+  bounds : ∀ z ∈ V, m ≤ w z ∧ w z ≤ 1 ∧ w z ≠ 1/2
+  row : ∀ z, z ∈ V ∨ (parents D V z).Nonempty →
+    a*w z + ∑ x ∈ parents D V z, w x = 1
+  neg : ∃ d ∈ D, d < 0
+  top : ∃ b g, w b = 1-a ∧ w g = 1 ∧ g-b ∈ D ∧
+    ∀ z ∈ V, w z < 1 → z ≤ b
+
+
+
+namespace Shift
+
+noncomputable def support (q : ℝ[X]) : Finset ℤ := q.support.image (fun j : ℕ => (j:ℤ))
+noncomputable def shifts (p : ℝ[X]) (i : ℕ) : Finset ℤ :=
+  (p.support.erase i).image (fun u : ℕ => (u:ℤ) - i)
+noncomputable def extend (q : ℝ[X]) (z : ℤ) : ℝ :=
+  if 0 ≤ z then q.coeff z.toNat else 0
+noncomputable def others (p q : ℝ[X]) (i n : ℕ) : Finset (ℕ × ℕ) :=
+  (antidiagonal n).filter (fun t => t.1 ∈ p.support ∧ t.2 ∈ q.support ∧ t.1 ≠ i)
+
+variable {z : ℤ} {n : ℕ}
+
+omit h in
+@[simp] lemma on_nat (q : ℝ[X]) (j : ℕ) : extend q j = q.coeff j := by simp [extend]
+
+omit h in
+lemma supp (q : ℝ[X]) (z : ℤ) : z ∈ support q ↔ extend q z ≠ 0 := by
+  constructor
+  · intro hz
+    obtain ⟨v,hv,rfl⟩ := mem_image.mp hz
+    rw [on_nat]
+    exact Polynomial.mem_support_iff.mp hv
+  · intro hz
+    by_cases h0 : 0 ≤ z
+    · rw [extend,if_pos h0] at hz
+      exact mem_image.mpr ⟨z.toNat,Polynomial.mem_support_iff.mpr hz,by omega⟩
+    · simp [extend,h0] at hz
+
+omit h in
+lemma other_iff : (u,v) ∈ others p q i n ↔
+    u+v = n ∧ u ∈ p.support ∧ v ∈ q.support ∧ u ≠ i := by
+  simp [others]
+
+omit h in
+lemma translated (s : Single p i) (e : z + i = (n:ℤ)) :
+    (∑ t ∈ others p q i n, p.coeff t.1 * q.coeff t.2) =
+    ∑ x ∈ parents (shifts p i) (support q) z, extend q x := by
+  refine sum_bij (fun t _ => (t.2:ℤ)) ?_ ?_ ?_ ?_
+  · rintro ⟨u,v⟩ ht
+    obtain ⟨eq,hu,hv,ne⟩ := other_iff.mp ht
+    refine mem_filter.mpr ⟨mem_image.mpr ⟨v,hv,rfl⟩,mem_image.mpr ⟨u,mem_erase.mpr ⟨ne,hu⟩,?_⟩⟩
+    dsimp
+    omega
+  · rintro ⟨u,v⟩ ht ⟨u',v'⟩ ht' eq
+    have one := (other_iff.mp ht).1
+    have two := (other_iff.mp ht').1
+    dsimp at eq
+    exact Prod.ext (by dsimp; omega) (by dsimp; omega)
+  · intro x hx
+    obtain ⟨hv,hu⟩ := mem_filter.mp hx
+    obtain ⟨v,hqv,rfl⟩ := mem_image.mp hv
+    obtain ⟨u,hu,eq⟩ := mem_image.mp hu
+    obtain ⟨ne,hu⟩ := mem_erase.mp hu
+    exact ⟨(u,v),other_iff.mpr ⟨by omega,hu,hqv,ne⟩,rfl⟩
+  · rintro ⟨u,v⟩ ht
+    obtain ⟨_,hu,_,ne⟩ := other_iff.mp ht
+    change p.coeff u * q.coeff v = extend q v
+    rw [s.full u hu ne,one_mul,on_nat]
+
+lemma row (s : Single p i) (hz : z ∈ support q ∨
+    (parents (shifts p i) (support q) z).Nonempty) :
+    p.coeff i * extend q z + ∑ x ∈ parents (shifts p i) (support q) z, extend q x = 1 := by
+  by_cases hv : z ∈ support q
+  · obtain ⟨v,hqv,rfl⟩ := mem_image.mp hv
+    have eq : others p q i (i+v) = mates p q i v := by
+      ext ⟨r,t⟩
+      rw [other_iff,mem_mates]
+      tauto
+    rw [on_nat,← translated (n := i+v) s (by omega),eq,sum_mates h (weight_mem s.pos) hqv]
+    ring
+  · obtain ⟨x,hx⟩ := hz.resolve_left hv
+    obtain ⟨vx,dx⟩ := mem_filter.mp hx
+    obtain ⟨v,hq,rfl⟩ := mem_image.mp vx
+    obtain ⟨u,hu,eq⟩ := mem_image.mp dx
+    have hp := (mem_erase.mp hu).2
+    have ez : z + i = ((u+v:ℕ):ℤ) := by omega
+    have all : others p q i (u+v) = (antidiagonal (u+v)).filter
+        (fun t : ℕ × ℕ => t.1 ∈ p.support ∧ t.2 ∈ q.support) := by
+      ext ⟨r,t⟩
+      rw [other_iff,mem_filter]
+      simp only [Finset.mem_antidiagonal]
+      refine ⟨fun e => ⟨e.1,e.2.1,e.2.2.1⟩,?_⟩
+      rintro ⟨he,hr,ht⟩
+      refine ⟨he,hr,ht,?_⟩
+      intro ri
+      exact hv (mem_image.mpr ⟨t,ht,by omega⟩)
+    have zero : extend q z = 0 := not_ne_iff.mp (mt (supp q z).mpr hv)
+    rw [zero,mul_zero,zero_add,← translated s ez,all,← sum_on_fiber]
+    exact one_at_sum h.pp h.qp h.binary hp hq
+
+lemma negative (s : Single p i) : ∃ d ∈ shifts p i, d < 0 := by
+  have hr : q.support.Nonempty := ⟨_,leading_mem h.mq⟩
+  let r := q.support.min' hr
+  have hr' : r ∈ q.support := q.support.min'_mem hr
+  have bq := coeff_bound h.mp h.qp h.pp (by simpa [mul_comm] using h.binary) r
+  have small : p.coeff i * q.coeff r < 1 :=
+    lt_of_le_of_lt (by simpa using mul_le_mul_of_nonneg_left bq s.pos.le) s.lt
+  obtain ⟨l,y,hly⟩ := exists_mate h (weight_mem s.pos) hr' small
+  obtain ⟨hl,hy,ly,ne⟩ := mem_mates.mp hly
+  have ry : r ≤ y := q.support.min'_le y hy
+  exact ⟨(l:ℤ)-i,mem_image.mpr ⟨l,mem_erase.mpr ⟨ne,hl⟩,rfl⟩,by omega⟩
+
+end Shift
+
+end Dice
+
+namespace Dice
+open Finset Polynomial OMA.S_arxiv_2209_09843
+
+
+
+-- Used for the narrow-import research build. From Mathlib/RingTheory/Polynomial/IsIntegral.lean
+-- in mathlib4 0df444a360eaa60ab8c11dca51a86af692955474, lines 33–72.
+-- Copyright (c) 2025 Andrew Yang. All rights reserved. Apache 2.0.
+section Auxiliary
+variable {R S ι : Type*} [CommRing R] [CommRing S] [Algebra R S]
+
+
+private lemma isIntegral_coeff_prod
+    (s : Finset ι) (p : ι → S[X]) (H : ∀ i ∈ s, ∀ j, IsIntegral R ((p i).coeff j)) (j : ℕ) :
+    IsIntegral R ((s.prod p).coeff j) := by
+  classical
+  induction s using Finset.induction generalizing j with
+  | empty => simp [coeff_one, apply_ite, isIntegral_zero, isIntegral_one]
+  | insert a s has IH =>
+    rw [Finset.prod_insert has, coeff_mul]
+    exact IsIntegral.sum _ fun i hi ↦ .mul (H _ (by simp) _) (IH (fun _ _ ↦ H _ (by aesop)) _)
+
+private lemma isIntegral_coeff_of_factors (p : S[X])
+    (hpmon : IsIntegral R p.leadingCoeff) (hp : p.Splits)
+    (hpr : ∀ x, p.IsRoot x → IsIntegral R x) (i : ℕ) :
+    IsIntegral R (p.coeff i) := by
+  classical
+  obtain ⟨m, hm⟩ := Polynomial.splits_iff_exists_multiset.mp hp
+  rw [hm, Multiset.prod_eq_prod_coe, coeff_C_mul]
+  refine .mul hpmon (isIntegral_coeff_prod _ _ ?_ _)
+  have H {x} (hx : x ∈ m) : p.IsRoot x := by
+    rw [IsRoot, hm, eval_mul, eval_multiset_prod, Multiset.prod_eq_zero, mul_zero]
+    simpa [sub_eq_zero]
+  rintro ⟨a, ⟨i, hi⟩⟩ -
+  obtain ⟨x, hx, rfl⟩ := Multiset.mem_map.mp (Multiset.count_pos.mp (i.zero_le.trans_lt hi))
+  simp [coeff_X, coeff_C, IsIntegral.sub, apply_ite (IsIntegral R),
+    isIntegral_one, isIntegral_zero, hpr x (H hx)]
+
+open scoped TensorProduct in
+@[stacks 00H6 "(1)"]
+private lemma isIntegral_coeff_of_dvd (p : R[X]) (q : S[X]) (hp : p.Monic) (hq : q.Monic)
+    (H : q ∣ p.map (algebraMap R S)) (i : ℕ) : IsIntegral R (q.coeff i) := by
+  nontriviality S
+  obtain ⟨T, _, _, _, _, _, hqT⟩ := hq.exists_splits_map
+  algebraize [(algebraMap S T).comp (algebraMap R S)]
+  refine (isIntegral_algHom_iff (IsScalarTower.toAlgHom R S T)
+    (FaithfulSMul.algebraMap_injective S _)).mp ?_
+  rw [IsScalarTower.coe_toAlgHom', ← coeff_map]
+  refine isIntegral_coeff_of_factors _ (by simp [hq.map, isIntegral_one]) hqT ?_ i
+  intro x hx
+  exact ⟨p, hp, by simpa using! aeval_eq_zero_of_dvd_aeval_eq_zero (x := x) H (by simp_all)⟩
+
+
+end Auxiliary
+
+-- Source: https://github.com/lefttosolve2/open-math-agents/blob/c09ffbc500fa8680d3ab452df2485ec9079f6324/reductions/arxiv-2209.09843.R1.lean#L28-L39 (via LTS Wiki)
+lemma coeff_integral {P Q : ℝ[X]} (hp : P.Monic) (hq : Q.Monic)
+    (binary : ZeroOne (P*Q)) (i : ℕ) : IsIntegral ℤ (P.coeff i) := by
+  have liftable : P*Q ∈ lifts (algebraMap ℤ ℝ) := by
+    apply (lifts_iff_coeff_lifts _).mpr
+    intro j
+    rcases binary j with h | h
+    · exact ⟨0, by simp [h]⟩
+    · exact ⟨1, by simp [h]⟩
+  obtain ⟨f,hf⟩ := (mem_lifts _).mp liftable
+  have monic : f.Monic := monic_of_injective (FaithfulSMul.algebraMap_injective ℤ ℝ)
+    (hf.symm ▸ hp.mul hq)
+  exact isIntegral_coeff_of_dvd f P monic hp (hf.symm ▸ dvd_mul_right P Q) i
+
+
+lemma no_half {P Q : ℝ[X]} (hp : P.Monic) (hq : Q.Monic)
+    (binary : ZeroOne (P*Q)) (i : ℕ) : P.coeff i ≠ 1 / 2 := by
+  intro eq
+  have hint := coeff_integral hp hq binary i
+  rw [eq] at hint
+  have hrat : IsIntegral ℤ (1 / 2 : ℚ) := by
+    apply (isIntegral_algebraMap_iff (FaithfulSMul.algebraMap_injective ℚ ℝ)).mp
+    simpa using hint
+  obtain ⟨z,hz⟩ := IsIntegrallyClosed.isIntegral_iff.mp hrat
+  have he : (2:ℚ) * z = 1 := by
+    change (z:ℚ) = 1 / 2 at hz
+    linarith
+  have ha : 2 * z = 1 := by exact_mod_cast he
+  omega
+
+end Dice
+
+/-!
+# A counting obstruction for one submaximal label
+
+Translate that label on the first die to zero. Its weight is a. The
+remaining labels form D, all with weight one. V is the support of the
+second die, with weights w. At z the total mass is a w(z) plus the
+weights of the parents of z. We count parents and children separately.
+-/
+
+namespace Dice
+open Finset
+
+variable {D V : Finset ℤ} {w : ℤ → ℝ} {a m : ℝ} {x y z b g : ℤ}
+
+@[simp] lemma par : x ∈ parents D V z ↔ x ∈ V ∧ z-x ∈ D := mem_filter
+@[simp] lemma ch : z ∈ children D V x ↔ z ∈ V ∧ z-x ∈ D := mem_filter
+@[simp] lemma lo : x ∈ low V w ↔ x ∈ V ∧ w x < 1/2 := mem_filter
+@[simp] lemma hi : x ∈ high V w ↔ x ∈ V ∧ 1/2 < w x ∧ w x < 1 := mem_filter
+
+variable (h : Frame D V w a m)
+include h
+
+lemma apos : 0 < a := by linarith [h.oneThird,h.ma]
+lemma altone : a < 1 := by linarith [h.oneThird,h.mb]
+lemma wpos (hx : x ∈ V) : 0 < w x := by linarith [h.oneThird,(h.bounds x hx).1]
+lemma wzero (hx : x ∉ V) : w x = 0 := not_ne_iff.mp (mt (h.supp x).mpr hx)
+lemma wnonneg (z : ℤ) : 0 ≤ w z := by
+  by_cases hz : z ∈ V
+  · exact (wpos h hz).le
+  · exact (wzero h hz).ge
+
+lemma has_mass (hx : x ∈ parents D V z) :
+    a*w z + ∑ u ∈ parents D V z, w u = 1 := h.row z (Or.inr ⟨x,hx⟩)
+
+lemma weight_le (hx : x ∈ parents D V z) : a*w z + w x ≤ 1 := by
+  rw [← has_mass h hx]
+  exact add_le_add_right (single_le_sum (f := w) (fun u _ => wnonneg h u) hx) _
+
+lemma card_mass (z : ℤ) :
+    ((parents D V z).card : ℝ) * m ≤ 1 - a*w z := by
+  by_cases hn : (parents D V z).Nonempty
+  · have total := h.row z (Or.inr hn)
+    calc
+      _ = ∑ _x ∈ parents D V z, m := by simp
+      _ ≤ ∑ u ∈ parents D V z, w u := by
+        exact sum_le_sum (fun u hu => (h.bounds u (par.mp hu).1).1)
+      _ = _ := by linarith
+  · rw [not_nonempty_iff_eq_empty.mp hn, card_empty, Nat.cast_zero, zero_mul]
+    by_cases hz : z ∈ V
+    · nlinarith [h.oneThird, h.mb, (h.bounds z hz).2.1, apos h]
+    · rw [wzero h hz]
+      norm_num
+
+lemma two_parents_max (z : ℤ) : (parents D V z).card ≤ 2 := by
+  by_contra! bad
+  have three : (3:ℝ) ≤ (parents D V z).card := by
+    exact_mod_cast (show 3 ≤ (parents D V z).card by omega)
+  have hm : 0 < m := by linarith [h.oneThird]
+  linarith [card_mass h z, mul_le_mul_of_nonneg_right three hm.le,
+    h.oneThird, mul_nonneg (apos h).le (wnonneg h z)]
+
+lemma pair_row (hx : x ∈ parents D V z) (hy : y ∈ parents D V z) (ne : x ≠ y) :
+    a*w z + (w x + w y) = 1 := by
+  have sub : ({x,y} : Finset ℤ) ⊆ parents D V z := by
+    intro u hu
+    simp only [mem_insert, mem_singleton] at hu
+    rcases hu with rfl | rfl <;> assumption
+  have eq : ({x,y} : Finset ℤ) = parents D V z :=
+    eq_of_subset_of_card_le sub (by simpa [ne] using two_parents_max h z)
+  have hr := has_mass h hx
+  rwa [← eq, sum_pair ne] at hr
+
+lemma pair_join (hx : x ∈ parents D V z) (hy : y ∈ parents D V z) (ne : x ≠ y)
+    (lt : w x + w y < 1) : z ∈ V := by
+  by_contra absent
+  have hr := pair_row h hx hy ne
+  rw [wzero h absent] at hr
+  linarith
+
+/-- Three small successors force three distinct parents two steps later. -/
+theorem few_low (u : ℤ) : (children D (low V w) u).card ≤ 2 := by
+  by_contra! bad
+  obtain ⟨i,j,k,hi',hj',hk',ij,ik,jk⟩ := two_lt_card_iff.mp bad
+  have combine : ∀ l ∈ children D (low V w) u, ∀ r ∈ children D (low V w) u, l ≠ r →
+      l+r-u ∈ V := by
+    intro l hl r hr ne
+    obtain ⟨⟨hlv,hlo⟩,hld⟩ := ch.mp hl |>.imp lo.mp id
+    obtain ⟨⟨hrv,hro⟩,hrd⟩ := ch.mp hr |>.imp lo.mp id
+    exact pair_join h (z := l+r-u) (par.mpr ⟨hlv, by rw [show l+r-u-l = r-u by omega]; exact hrd⟩)
+      (par.mpr ⟨hrv, by rw [show l+r-u-r = l-u by omega]; exact hld⟩) ne (by linarith)
+  let t := i+j+k-u-u
+  have too : 2 < (parents D V t).card := by
+    apply two_lt_card_iff.mpr
+    refine ⟨i+j-u, i+k-u, j+k-u, ?_, ?_, ?_, by omega, by omega, by omega⟩
+    · exact par.mpr ⟨combine i hi' j hj' ij, by rw [show t - (i+j-u) = k-u by dsimp [t]; omega]; exact (ch.mp hk').2⟩
+    · exact par.mpr ⟨combine i hi' k hk' ik, by rw [show t - (i+k-u) = j-u by dsimp [t]; omega]; exact (ch.mp hj').2⟩
+    · exact par.mpr ⟨combine j hj' k hk' jk, by rw [show t - (j+k-u) = i-u by dsimp [t]; omega]; exact (ch.mp hi').2⟩
+  exact (two_parents_max h t).not_gt too
+
+theorem few_heavy (u : ℤ) : (children D (high V w) u).card ≤ 1 := by
+  apply card_le_one.mpr
+  intro i hi' j hj'
+  by_contra ne
+  obtain ⟨⟨hiv,hio,_⟩,hid⟩ := ch.mp hi' |>.imp hi.mp id
+  obtain ⟨⟨hjv,hjo,_⟩,hjd⟩ := ch.mp hj' |>.imp hi.mp id
+  have hr := pair_row h (z := i+j-u)
+    (par.mpr ⟨hiv, by rw [show i+j-u-i = j-u by omega]; exact hjd⟩)
+    (par.mpr ⟨hjv, by rw [show i+j-u-j = i-u by omega]; exact hid⟩) ne
+  linarith [mul_nonneg (apos h).le (wnonneg h (i+j-u))]
+
+
+lemma is_top (hb : w b = 1-a) : b ∈ V := (h.supp b).mpr (by linarith [altone h])
+lemma is_unit (hg : w g = 1) : g ∈ V := (h.supp g).mpr (by linarith)
+
+lemma unit_child (hg : w g = 1) (d : g-b ∈ D)
+    (hz : z ∈ children D V b) : z = g := by
+  by_contra ne
+  obtain ⟨hzv,hzd⟩ := ch.mp hz
+  have eq := pair_row h (z := z+g-b)
+    (par.mpr ⟨hzv,by rw [show z+g-b-z = g-b by omega]; exact d⟩)
+    (par.mpr ⟨is_unit h hg,by rw [show z+g-b-g = z-b by omega]; exact hzd⟩) ne
+  linarith [wpos h hzv, mul_nonneg (apos h).le (wnonneg h (z+g-b))]
+
+lemma sibling (hb : w b = 1-a) (hg : w g = 1) (d : g-b ∈ D)
+    (hx : x ∈ parents D V b) (hy : y ∈ children D V x) (ne : y ≠ b) :
+    w y = a := by
+  obtain ⟨hyv,hyd⟩ := ch.mp hy
+  have eq := pair_row h (z := y+b-x)
+    (par.mpr ⟨hyv,by rw [show y+b-x-y = b-x by omega]; exact (par.mp hx).2⟩)
+    (par.mpr ⟨is_top h hb,by rw [show y+b-x-b = y-x by omega]; exact hyd⟩) ne
+  by_cases hm : y+b-x ∈ V
+  · have eg := unit_child h hg d (z := y+b-x) (ch.mpr ⟨hm,
+      by rw [show y+b-x-b = y-x by omega]; exact hyd⟩)
+    rw [eg,hg] at eq
+    linarith [wpos h hyv]
+  · rw [wzero h hm] at eq
+    linarith
+
+lemma big_parent (hx : x ∈ parents D V z) (big : 1-m < w x) :
+    parents D V z = {x} ∧ a*w z + w x = 1 := by
+  have eq : parents D V z = {x} := by
+    ext y
+    simp only [mem_singleton]
+    refine ⟨fun hy => ?_, fun e => e.symm ▸ hx⟩
+    by_contra ne
+    have total := pair_row h hy hx ne
+    linarith [(h.bounds y (par.mp hy).1).1, mul_nonneg (apos h).le (wnonneg h z)]
+  have sum := has_mass h hx
+  rw [eq, sum_singleton] at sum
+  exact ⟨eq,sum⟩
+
+lemma all_siblings (hx : x ∈ parents D V z) (big : 1-m < w x)
+    (hz : z ∈ V) {d : ℤ} (hd : d ∈ D) : x+d ∈ V ∧ w (x+d) = w z := by
+  have h1 := (big_parent h hx big).2
+  have h2 := (big_parent h (z := x+d)
+    (par.mpr ⟨(par.mp hx).1, by simpa using hd⟩) big).2
+  have hw : w (x+d) = w z := mul_left_cancel₀ (apos h).ne' (by linarith : a*w (x+d) = a*w z)
+  exact ⟨(h.supp _).mpr (hw.symm ▸ (wpos h hz).ne'),hw⟩
+
+lemma parent_count (hz : z ∈ V) (hn : ∀ x ∈ parents D V z, w x ≤ 1-m)
+    (lt : a*w z < m) : (parents D V z).card = 2 := by
+  have upper := two_parents_max h z
+  have total := h.row z (Or.inl hz)
+  by_contra bad
+  have cases : (parents D V z).card = 0 ∨ (parents D V z).card = 1 := by omega
+  rcases cases with e | e
+  · rw [card_eq_zero.mp e, sum_empty] at total
+    linarith [h.mb,apos h]
+  · obtain ⟨x,he⟩ := card_eq_one.mp e
+    have hh := hn x (by rw [he]; simp)
+    rw [he,sum_singleton] at total
+    linarith
+
+theorem many_steps : 2 < D.card := by
+  obtain ⟨b,g,hb,hg,d,top⟩ := h.top
+  obtain ⟨n,hn,neg⟩ := h.neg
+  have bv := is_top h hb
+  have upper : ∀ x ∈ parents D V b, 0 ≤ b-x := by
+    intro x hx
+    have lt : w x < 1 := by linarith [weight_le h hx, mul_pos (apos h) (wpos h bv)]
+    exact sub_nonneg.mpr (top x (par.mp hx).1 lt)
+  have ordinary : ∀ x ∈ parents D V b, w x ≤ 1-m := by
+    intro x hx
+    by_contra! big
+    obtain ⟨mem,eq⟩ := all_siblings h hx big bv hn
+    have hch : x+n ∈ children D V x := ch.mpr ⟨mem,by simpa using hn⟩
+    have ne : x+n ≠ b := by have := upper x hx; omega
+    have result := sibling h hb hg d hx hch ne
+    exact h.nh (by linarith)
+  have lt : a*w b < m := by rw [hb]; nlinarith [sq_nonneg (a-1/2), h.oneThird]
+  obtain ⟨x,y,ne,eq⟩ := card_eq_two.mp (parent_count h bv ordinary lt)
+  have hx : x ∈ parents D V b := by simp [eq]
+  have hy : y ∈ parents D V b := by simp [eq]
+  have xx := upper x hx
+  have yy := upper y hy
+  exact two_lt_card_iff.mpr ⟨b-x,b-y,n,(par.mp hx).2,(par.mp hy).2,hn,
+    by omega,by omega,by omega⟩
+
+theorem ordinary_parent (hz : z ∈ V) (hx : x ∈ parents D V z) : w x ≤ 1-m := by
+  by_contra! big
+  have force : ∀ d ∈ D, x+d ∈ V ∧ w (x+d) = w z :=
+    fun _ hd => all_siblings h hx big hz hd
+  obtain ⟨r,s,t,hr,hs,ht,rs,rt,st⟩ := two_lt_card_iff.mp (many_steps h)
+  have lt : w z < 1/2 := by
+    have eq := pair_row h (z := x+r+s)
+      (par.mpr ⟨(force r hr).1,by rw [show x+r+s-(x+r) = s by omega]; exact hs⟩)
+      (par.mpr ⟨(force s hs).1,by rw [show x+r+s-(x+s) = r by omega]; exact hr⟩)
+      (by omega : x+r ≠ x+s)
+    rw [(force r hr).2,(force s hs).2] at eq
+    exact lt_of_le_of_ne (by linarith [mul_nonneg (apos h).le (wnonneg h (x+r+s))])
+      (h.bounds z hz).2.2
+  have small : ∀ d ∈ D, x+d ∈ children D (low V w) x := by
+    intro d hd
+    exact ch.mpr ⟨lo.mpr ⟨(force d hd).1, by rwa [(force d hd).2]⟩, by simpa using hd⟩
+  exact (few_low h x).not_gt (two_lt_card_iff.mpr
+    ⟨x+r,x+s,x+t,small r hr, small s hs, small t ht,by omega,by omega,by omega⟩)
+
+
+omit h in
+lemma exchange (D U T : Finset ℤ) (r : ℤ → ℝ) :
+    ∑ z ∈ T, ∑ x ∈ parents D U z, r x =
+    ∑ x ∈ U, ((children D T x).card : ℝ) * r x := by
+  simp only [parents, sum_filter]
+  rw [sum_comm]
+  refine sum_congr rfl ?_
+  intro x _
+  rw [← sum_filter]
+  simp [children]
+
+omit h in
+lemma exchange_card (D U T : Finset ℤ) :
+    ∑ z ∈ T, ((parents D U z).card : ℝ) =
+    ∑ x ∈ U, ((children D T x).card : ℝ) := by
+  simpa using exchange D U T (fun _ => 1)
+
+lemma two_small_inputs (hz : z ∈ V) (small : a*w z < m) :
+    parents D (low V w) z = parents D V z ∧ (parents D V z).card = 2 := by
+  have two := parent_count h hz (fun _ hx => ordinary_parent h hz hx) small
+  have claim : ∀ x ∈ parents D V z, w x < 1/2 := by
+    intro x hx
+    obtain ⟨u,v,ne,eq⟩ := card_eq_two.mp two
+    have hu : u ∈ parents D V z := by simp [eq]
+    have hv : v ∈ parents D V z := by simp [eq]
+    have hr := pair_row h hu hv ne
+    have hu' := (h.bounds u (par.mp hu).1).1
+    have hv' := (h.bounds v (par.mp hv).1).1
+    have bd := mul_le_mul_of_nonneg_left (h.bounds z hz).1 (apos h).le
+    rw [eq, mem_insert, mem_singleton] at hx
+    rcases hx with rfl | rfl <;> linarith [h.gap]
+  refine ⟨?_,two⟩
+  ext x
+  exact ⟨fun hx => par.mpr ⟨(lo.mp (par.mp hx).1).1,(par.mp hx).2⟩,
+    fun hx => par.mpr ⟨lo.mpr ⟨(par.mp hx).1,claim x hx⟩,(par.mp hx).2⟩⟩
+
+lemma low_inputs (hz : z ∈ low V w) :
+    parents D (low V w) z = parents D V z ∧ (parents D V z).card = 2 := by
+  obtain ⟨hv,hw⟩ := lo.mp hz
+  exact two_small_inputs h hv (by nlinarith [h.oneThird,h.mb,apos h])
+
+lemma low_count (hz : z ∈ low V w) : (parents D (low V w) z).card = 2 := by
+  rw [(low_inputs h hz).1,(low_inputs h hz).2]
+
+/-- Double counting forces every small label to have two small successors. -/
+theorem two_low_outputs (hx : x ∈ low V w) :
+    (children D (low V w) x).card = 2 := by
+  let L := low V w
+  have equal : (∑ u ∈ L, ((children D L u).card : ℝ)) = ∑ _u ∈ L, (2:ℝ) := by
+    rw [← exchange_card]
+    exact sum_congr rfl fun z hz => by rw [show (parents D L z).card = 2 from low_count h hz]; norm_num
+  by_contra bad
+  have strict : (children D L x).card < 2 := lt_of_le_of_ne (few_low h x) bad
+  have absurdity : (∑ u ∈ L, ((children D L u).card : ℝ)) < ∑ _u ∈ L, (2:ℝ) :=
+    sum_lt_sum (fun u _ => by exact_mod_cast few_low h u)
+      ⟨x,hx,by exact_mod_cast strict⟩
+  exact absurdity.ne equal
+
+theorem exceptional_small : a < 1/2 := by
+  obtain ⟨b,g,hb,hg,d,_⟩ := h.top
+  by_contra! bad
+  have lt : 1/2 < a := lt_of_le_of_ne bad h.nh.symm
+  have bl : b ∈ low V w := lo.mpr ⟨is_top h hb,by linarith⟩
+  obtain ⟨x,y,ne,eq⟩ := card_eq_two.mp (two_low_outputs h bl)
+  have uniq : ∀ z ∈ children D (low V w) b, z = g := by
+    intro z hz
+    obtain ⟨hzv,hzd⟩ := ch.mp hz
+    exact unit_child h hg d (ch.mpr ⟨(lo.mp hzv).1,hzd⟩)
+  exact ne ((uniq x (by simp [eq])).trans (uniq y (by simp [eq])).symm)
+
+lemma proper_bound (hx : x ∈ V) (lt : w x < 1) : w x ≤ 1-m := by
+  by_contra! big
+  obtain ⟨d,hd,_⟩ := h.neg
+  have hp : x ∈ parents D V (x+d) := par.mpr ⟨hx, by simpa using hd⟩
+  have hz : x+d ∈ V := (h.supp _).mpr (by
+    have h1 := (big_parent h hp big).2
+    intro e
+    rw [e] at h1
+    linarith)
+  exact big.not_ge (ordinary_parent h hz hp)
+
+theorem proper_inputs (hz : z ∈ V) (lt : w z < 1) :
+    parents D (low V w) z = parents D V z ∧ (parents D V z).card = 2 := by
+  apply two_small_inputs h hz
+  have up := proper_bound h hz lt
+  nlinarith [mul_lt_mul_of_pos_right (exceptional_small h) (wpos h hz), h.oneThird]
+
+theorem high_count (hz : z ∈ high V w) : (parents D (low V w) z).card = 2 := by
+  obtain ⟨hv,_,lt⟩ := hi.mp hz
+  rw [(proper_inputs h hv lt).1, (proper_inputs h hv lt).2]
+
+
+noncomputable def steps (D V : Finset ℤ) (w : ℤ → ℝ) (x : ℤ) : Finset ℤ :=
+  (children D (low V w) x).image (fun z => z-x)
+
+lemma step_card (hx : x ∈ low V w) : (steps D V w x).card = 2 := by
+  have inj : Function.Injective (fun z : ℤ => z-x) := by
+    intro u v e
+    dsimp at e
+    omega
+  rw [steps, card_image_of_injective _ inj, two_low_outputs h hx]
+
+lemma step_info (hb : w b = 1-a) (hg : w g = 1) (d : g-b ∈ D)
+    (hx : x ∈ parents D (low V w) b) {e : ℤ} (he : e ∈ steps D V w x) :
+    e ∈ D ∧ e ≠ g-b ∧ x+e ∈ parents D V (b+e) ∧ w (x+e) = a := by
+  obtain ⟨z,hz,ze⟩ := mem_image.mp he
+  have hv := (lo.mp (ch.mp hz).1).1
+  have ne : z ≠ b := by
+    intro eq
+    have l := (lo.mp (ch.mp hz).1).2
+    rw [eq,hb] at l
+    linarith [exceptional_small h]
+  have px : x ∈ parents D V b := par.mpr ⟨(lo.mp (par.mp hx).1).1,(par.mp hx).2⟩
+  have wt := sibling h hb hg d px (ch.mpr ⟨hv,(ch.mp hz).2⟩) ne
+  have de : e ∈ D := ze ▸ (ch.mp hz).2
+  have hparent : x+e ∈ parents D V (b+e) := by
+    apply par.mpr
+    exact ⟨by rwa [show x+e = z by omega],by rw [show b+e-(x+e) = b-x by omega]; exact (par.mp hx).2⟩
+  refine ⟨de,?_,hparent,by rwa [show x+e = z by omega]⟩
+  intro eq
+  have q := pair_row h hparent (y := b)
+    (par.mpr ⟨is_top h hb, by simpa using de⟩) (by omega)
+  rw [show b+e = g by omega, hg, show x+e = z by omega] at q
+  linarith [wpos h hv]
+
+/-- The two parents at the top complement use disjoint pairs of steps
+to reach their low children. The step reaching the unit is a fifth. -/
+theorem five_steps : 5 ≤ D.card := by
+  obtain ⟨b,g,hb,hg,d,_⟩ := h.top
+  have bh : b ∈ high V w :=
+    hi.mpr ⟨is_top h hb, by linarith [exceptional_small h], by linarith [apos h]⟩
+  obtain ⟨x,y,ne,eq⟩ := card_eq_two.mp (high_count h bh)
+  have hx : x ∈ parents D (low V w) b := by simp [eq]
+  have hy : y ∈ parents D (low V w) b := by simp [eq]
+  let A := steps D V w x
+  let B := steps D V w y
+  have dis : Disjoint A B := by
+    apply disjoint_left.mpr
+    intro e he hf
+    obtain ⟨de,diff,hp,wx⟩ := step_info h hb hg d hx he
+    obtain ⟨_,_,hq,wy⟩ := step_info h hb hg d hy hf
+    have hv := pair_join h hp hq (by omega) (by linarith [exceptional_small h])
+    have eg := unit_child h hg d (ch.mpr ⟨hv, by simpa using de⟩)
+    exact diff (by omega)
+  have sub : A ∪ B ⊆ D.erase (g-b) := by
+    intro e he
+    rcases mem_union.mp he with l | r
+    · obtain ⟨one,two,_⟩ := step_info h hb hg d hx l
+      exact mem_erase.mpr ⟨two,one⟩
+    · obtain ⟨one,two,_⟩ := step_info h hb hg d hy r
+      exact mem_erase.mpr ⟨two,one⟩
+  have bound := card_le_card sub
+  rw [card_union_of_disjoint dis,card_erase_of_mem d] at bound
+  have ca : A.card = 2 := step_card h (par.mp hx).1
+  have cb : B.card = 2 := step_card h (par.mp hy).1
+  omega
+
+theorem low_mass :
+    (2+a) * (∑ x ∈ low V w, w x) = ((low V w).card : ℝ) := by
+  let L := low V w
+  have eq : (∑ z ∈ L, (1-a*w z)) = ∑ x ∈ L, 2*w x := by
+    calc
+      _ = ∑ z ∈ L, ∑ x ∈ parents D L z, w x := by
+        refine sum_congr rfl ?_
+        intro z hz
+        have row := h.row z (Or.inl (lo.mp hz).1)
+        dsimp only [L]
+        rw [(low_inputs h hz).1]
+        linarith
+      _ = _ := by
+        rw [exchange]
+        refine sum_congr rfl ?_
+        intro x hx
+        rw [show (children D L x).card = 2 from two_low_outputs h hx]
+        norm_num
+  rw [sum_sub_distrib, sum_const, ← mul_sum, ← mul_sum] at eq
+  simp only [nsmul_eq_mul,mul_one] at eq
+  change (2+a) * (∑ x ∈ L, w x) = (L.card : ℝ)
+  linarith
+
+/-- Every high label uses two low parents and each low parent can be
+used at most once. Charge the deficit 1−2w to the corresponding high label. -/
+theorem high_mass :
+    2 * (∑ x ∈ high V w, w x) ≤ ∑ x ∈ low V w, w x := by
+  let L := low V w
+  let H := high V w
+  have charge : (∑ z ∈ H, 2*a*w z) ≤ ∑ x ∈ L, (1-2*w x) := by
+    calc
+      _ = ∑ z ∈ H, ∑ x ∈ parents D L z, (1-2*w x) := by
+        refine sum_congr rfl ?_
+        intro z hz
+        obtain ⟨hv,_,lt⟩ := hi.mp hz
+        have row := h.row z (Or.inl hv)
+        obtain ⟨same,two⟩ := proper_inputs h hv lt
+        change 2*a*w z = ∑ x ∈ parents D (low V w) z, (1-2*w x)
+        rw [same, sum_sub_distrib, sum_const, two, ← mul_sum]
+        norm_num
+        linarith
+      _ ≤ _ := by
+        rw [exchange D L H (fun x => 1-2*w x)]
+        apply sum_le_sum
+        intro x hx
+        have nn : 0 ≤ 1 - 2*w x := by linarith [(lo.mp hx).2]
+        have one : ((children D H x).card : ℝ) ≤ 1 := by exact_mod_cast few_heavy h x
+        exact mul_le_of_le_one_left nn one
+  rw [← mul_sum, sum_sub_distrib, sum_const, ← mul_sum] at charge
+  simp only [nsmul_eq_mul,mul_one] at charge
+  have eq : (2+a)*(∑ x ∈ L, w x) = (L.card : ℝ) := low_mass h
+  apply le_of_mul_le_mul_left _ (apos h)
+  change a*(2*(∑ x ∈ H, w x)) ≤ a*(∑ x ∈ L, w x)
+  linarith
+
+theorem many_low : 7 * ((high V w).card : ℝ) < 3 * ((low V w).card : ℝ) := by
+  obtain ⟨b,g,hb,hg,d,_⟩ := h.top
+  have bh : b ∈ high V w :=
+    hi.mpr ⟨is_top h hb, by linarith [exceptional_small h], by linarith [apos h]⟩
+  have positive : (0 : ℝ) < (high V w).card := by
+    exact_mod_cast card_pos.mpr ⟨b,bh⟩
+  have bound : ((high V w).card : ℝ) ≤ 2 * (∑ x ∈ high V w, w x) := by
+    rw [mul_sum]
+    simpa using sum_le_sum (s := high V w) (f := fun _ => (1:ℝ))
+      (g := fun x => 2*w x) (fun x hx => by linarith [(hi.mp hx).2.1])
+  have smaller := bound.trans (high_mass h)
+  have a3 : 1/3 < a := h.oneThird.trans_le h.ma
+  have strict := mul_lt_mul_of_pos_right a3 (positive.trans_le smaller)
+  linarith [low_mass h]
+
+
+lemma exterior_bound (outside : z ∉ low V w) (outside' : z ∉ high V w) :
+    (parents D (low V w) z).card ≤ (parents D (high V w) z).card := by
+  by_cases hn : (parents D (low V w) z).Nonempty
+  case neg => rw [not_nonempty_iff_eq_empty.mp hn, card_empty]; exact Nat.zero_le _
+  obtain ⟨x,hx⟩ := hn
+  obtain ⟨hxl,hxd⟩ := par.mp hx
+  obtain ⟨hxv,hxw⟩ := lo.mp hxl
+  have px : x ∈ parents D V z := par.mpr ⟨hxv,hxd⟩
+  have rem : a*w z + w x < 1 := by
+    by_cases hz : z ∈ V
+    · have q := (h.bounds z hz).2.1
+      nlinarith [apos h,exceptional_small h]
+    · rw [wzero h hz]; linarith
+  have other : ∃ y ∈ parents D V z, y ≠ x := by
+    by_contra! none
+    have eq : parents D V z = {x} := by
+      ext y
+      rw [mem_singleton]
+      exact ⟨none y, fun e => e.symm ▸ px⟩
+    have sum := has_mass h px
+    rw [eq,sum_singleton] at sum
+    linarith
+  obtain ⟨y,py,ne⟩ := other
+  have row := pair_row h py px ne
+  have hv := (par.mp py).1
+  have hz : z ∉ V := by
+    intro hz
+    have lt : w z < 1 := by
+      by_contra! ge
+      have big : a*w z ≥ m := by nlinarith [h.ma,apos h]
+      linarith [h.oneThird,(h.bounds x hxv).1,(h.bounds y hv).1]
+    rcases lt_or_gt_of_ne (h.bounds z hz).2.2 with l | r
+    · exact outside (lo.mpr ⟨hz,l⟩)
+    · exact outside' (hi.mpr ⟨hz,r,lt⟩)
+  rw [wzero h hz] at row
+  have highy : y ∈ high V w := hi.mpr ⟨hv,by linarith,by linarith [wpos h hxv]⟩
+  have many : 1 ≤ (parents D (high V w) z).card :=
+    card_pos.mpr ⟨y,par.mpr ⟨highy,(par.mp py).2⟩⟩
+  apply le_trans _ many
+  apply card_le_one.mpr
+  intro u hu v hv'
+  by_contra diff
+  obtain ⟨hul,hud⟩ := par.mp hu
+  obtain ⟨hvl,hvd⟩ := par.mp hv'
+  exact hz (pair_join h (par.mpr ⟨(lo.mp hul).1,hud⟩)
+    (par.mpr ⟨(lo.mp hvl).1,hvd⟩) diff (by linarith [(lo.mp hul).2,(lo.mp hvl).2]))
+
+omit h in
+lemma count_all (U T : Finset ℤ) (hd : ∀ x ∈ U, ∀ d ∈ D, x+d ∈ T) :
+    ∑ z ∈ T, ((parents D U z).card : ℝ) = (D.card : ℝ)*U.card := by
+  rw [exchange_card]
+  have size : ∀ x ∈ U, (children D T x).card = D.card := by
+    intro x hx
+    have eq : children D T x = D.image (fun d => x+d) := by
+      ext z
+      rw [ch, mem_image]
+      constructor
+      · exact fun ⟨_,hz⟩ => ⟨z-x,hz,by omega⟩
+      · rintro ⟨d,hd',rfl⟩
+        exact ⟨hd x hx d hd',by simpa using hd'⟩
+    rw [eq,card_image_of_injective _ (by intro i j h'; dsimp at h'; omega)]
+  calc
+    _ = ∑ _x ∈ U, (D.card : ℝ) := sum_congr rfl fun x hx => by rw [size x hx]
+    _ = _ := by simp [mul_comm]
+
+omit h in
+lemma twice (U T : Finset ℤ) (sub : U ⊆ T) :
+    ∑ z ∈ T, (if z ∈ U then (2:ℝ) else 0) = 2*(U.card : ℝ) := by
+  rw [← sum_filter]
+  have eq : T.filter (fun z => z ∈ U) = U := by
+    ext z
+    exact mem_filter.trans ⟨And.right,fun hz => ⟨sub hz,hz⟩⟩
+  simp [eq,mul_comm]
+
+/-- Outside the proper labels, every contribution from a low weight
+needs a high partner. At each proper label there are two low parents. -/
+theorem capacity :
+    (D.card : ℝ) * (low V w).card ≤
+    (D.card : ℝ) * (high V w).card + 2 * ((low V w).card : ℝ) + 2 * ((high V w).card : ℝ) := by
+  let T := V ∪ (V ×ˢ D).image (fun t => t.1+t.2)
+  let L := low V w
+  let H := high V w
+  have sub : V ⊆ T := subset_union_left
+  have ls : L ⊆ V := fun _ hx => (lo.mp hx).1
+  have hs : H ⊆ V := fun _ hx => (hi.mp hx).1
+  have room : ∀ x ∈ V, ∀ d ∈ D, x+d ∈ T := by
+    intro x hx d hd
+    exact mem_union.mpr (Or.inr (mem_image.mpr ⟨(x,d),mem_product.mpr ⟨hx,hd⟩,rfl⟩))
+  have row : ∀ z ∈ T, ((parents D L z).card : ℝ) ≤ ((parents D H z).card : ℝ) +
+      (if z ∈ L then 2 else 0) + (if z ∈ H then 2 else 0) := by
+    intro z _
+    by_cases zl : z ∈ L
+    · rw [if_pos zl,show (parents D L z).card = 2 from low_count h zl]
+      split <;> push_cast <;> linarith [Nat.cast_nonneg (α := ℝ) (parents D H z).card]
+    rw [if_neg zl]
+    by_cases zh : z ∈ H
+    · have tup := (proper_inputs h (hi.mp zh).1 (hi.mp zh).2.2)
+      have recnt : (parents D L z).card = 2 := by rw [show parents D L z = _ from tup.1,tup.2]
+      rw [if_pos zh,recnt]
+      push_cast
+      linarith [Nat.cast_nonneg (α := ℝ) (parents D H z).card]
+    rw [if_neg zh,add_zero,add_zero]
+    exact_mod_cast exterior_bound h zl zh
+  have bound := sum_le_sum row
+  rw [sum_add_distrib,sum_add_distrib,count_all L T (fun x hx => room x (ls hx)),
+      count_all H T (fun x hx => room x (hs hx)),twice L T (ls.trans sub),twice H T (hs.trans sub)] at bound
+  exact bound
+
+theorem impossible : False := by
+  have five : (5:ℝ) ≤ D.card := by exact_mod_cast five_steps h
+  have more := many_low h
+  have nonnegative := Nat.cast_nonneg (α := ℝ) (high V w).card
+  have delta : 0 ≤ ((low V w).card : ℝ) - (high V w).card := by linarith
+  linarith [capacity h, mul_le_mul_of_nonneg_right five delta]
+
+end Dice
+
+namespace Dice
+open Polynomial Finset OMA.S_arxiv_2209_09843
+
+theorem quantitative {p q : ℝ[X]} {i : ℕ} (h : Uniform p q) (s : Single p i)
+    {m : ℝ} (hm : ∀ j ∈ q.support, m ≤ q.coeff j) :
+    m ≤ 1/3 ∨ m + p.coeff i * m ≤ 1/2 := by
+  by_contra! failure
+  obtain ⟨j,hj,eqj,wj,last⟩ := upper_complement h s
+  obtain ⟨v,hv,small⟩ := small_companion h s
+  have hn : p.natDegree ≠ i := by
+    intro e
+    have := h.mp.coeff_natDegree
+    rw [e] at this
+    exact s.lt.ne this
+  have rev : ZeroOne (q*p) := by simpa [mul_comm] using h.binary
+  apply impossible (D := Shift.shifts p i) (V := Shift.support q) (w := Shift.extend q)
+    (a := p.coeff i) (m := m)
+  refine ⟨failure.1,(hm v hv).trans small,wj ▸ hm j hj,failure.2,
+    no_half h.mp h.mq h.binary i,Shift.supp q,?_,?_,Shift.negative h s,?_⟩
+  · intro z hz
+    obtain ⟨u,hu,rfl⟩ := mem_image.mp hz
+    rw [Shift.on_nat]
+    exact ⟨hm u hu,coeff_bound h.mp h.qp h.pp rev u,no_half h.mq h.mp rev u⟩
+  · intro z hz
+    exact Shift.row h s hz
+  · refine ⟨j,q.natDegree,by rwa [Shift.on_nat],by rw [Shift.on_nat,h.mq.coeff_natDegree],
+      mem_image.mpr ⟨p.natDegree,mem_erase.mpr ⟨hn,leading_mem h.mp⟩,by omega⟩,?_⟩
+    intro z hz lt
+    obtain ⟨u,hu,rfl⟩ := mem_image.mp hz
+    rw [Shift.on_nat] at lt
+    exact_mod_cast last u hu lt
+
+/-- Letac's conjecture, one exceptional positive weight a on the first die.
+Some positive weight on the second die is at most (√3-1)/2. More precisely,
+if the least such weight exceeds 1/3 then it is at most 1/(2+2a). -/
+theorem one_defect_cutoff (P Q : ℝ[X]) (hp : P.Monic) (hq : Q.Monic)
+    (pp : ∀ n, 0 ≤ P.coeff n) (qp : ∀ n, 0 ≤ Q.coeff n) (binary : ZeroOne (P*Q))
+    (i : ℕ) (pos : 0 < P.coeff i) (lt : P.coeff i < 1)
+    (full : ∀ u ∈ P.support, u ≠ i → P.coeff u = 1) :
+    ∃ j, 0 < Q.coeff j ∧ Q.coeff j ≤ (Real.sqrt 3 - 1)/2 ∧
+      (Q.coeff j ≤ 1/3 ∨ Q.coeff j ≤ 1/(2+2*P.coeff i)) := by
+  have h : Uniform P Q := ⟨hp,hq,pp,qp,binary⟩
+  have s : Single P i := ⟨pos,lt,full⟩
+  obtain ⟨j,hj,minimal⟩ := exists_min_image Q.support Q.coeff ⟨_,leading_mem hq⟩
+  obtain ⟨u,hu,small⟩ := small_companion h s
+  have below := (minimal u hu).trans small
+  have jp := coeff_pos_of_mem qp hj
+  have sqrt : (Real.sqrt 3)^2 = 3 := Real.sq_sqrt (by norm_num)
+  have nonneg := Real.sqrt_nonneg (3:ℝ)
+  refine ⟨j,jp,?_,?_⟩
+  · have quad : (Q.coeff j)^2 + Q.coeff j ≤ 1/2 := by
+      rcases quantitative h s minimal with left | right
+      · nlinarith
+      · nlinarith [mul_le_mul_of_nonneg_right below jp.le]
+    by_contra! bad
+    have h1 : 0 < 2 * Q.coeff j + 1 - Real.sqrt 3 := by linarith
+    have h2 : 0 < 2 * Q.coeff j + 1 + Real.sqrt 3 := by linarith
+    nlinarith [mul_pos h1 h2]
+  · rcases quantitative h s minimal with left | right
+    · exact Or.inl left
+    · right
+      apply (le_div_iff₀ (by positivity : 0 < 2+2*P.coeff i)).mpr
+      linarith
+
+end Dice
+
+#print axioms Dice.escape
+#print axioms Dice.weight_bound
+#print axioms Dice.mem_mates
+#print axioms Dice.sum_mates
+#print axioms Dice.mate_le
+#print axioms Dice.exists_mate
+#print axioms Dice.step
+#print axioms Dice.upper_complement
+#print axioms Dice.small_companion
+#print axioms Dice.bound_of_single
+#print axioms Dice.one_exceptional_weight
+#print axioms Dice.Shift.translated
+#print axioms Dice.Shift.row
+#print axioms Dice.Shift.negative
+#print axioms Dice.coeff_integral
+#print axioms Dice.no_half
+#print axioms Dice.pair_row
+#print axioms Dice.few_low
+#print axioms Dice.few_heavy
+#print axioms Dice.unit_child
+#print axioms Dice.sibling
+#print axioms Dice.many_steps
+#print axioms Dice.ordinary_parent
+#print axioms Dice.two_low_outputs
+#print axioms Dice.exceptional_small
+#print axioms Dice.proper_inputs
+#print axioms Dice.high_count
+#print axioms Dice.five_steps
+#print axioms Dice.low_mass
+#print axioms Dice.high_mass
+#print axioms Dice.many_low
+#print axioms Dice.exterior_bound
+#print axioms Dice.capacity
+#print axioms Dice.impossible
+#print axioms Dice.quantitative
+#print axioms Dice.one_defect_cutoff
