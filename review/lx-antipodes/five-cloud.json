@@ -1,0 +1,55 @@
+{
+  "location": "cloud",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "runs": [
+    [
+      {
+        "module": "FiveCards",
+        "sha256": "03fa073ccb5b723f8d055ac4dbf33e2998e4804e11708ad03a0eb6b96d0bc3c2",
+        "theorems": [
+          "OMA.S_oeis_a186144.t",
+          "OMA.S_oeis_a186144.dist",
+          "OMA.S_oeis_a186144.diam",
+          "OMA.S_oeis_a186144.a",
+          "LX.J",
+          "LX.J_apply",
+          "LX.J_inv",
+          "LX.J_mul_J",
+          "LX.J_mul_J_mul",
+          "LX.J_conj_rotate_inv",
+          "LX.J_conj_t_inv",
+          "LX.reflected_inv_mul",
+          "LX.reflected_inv_involutive",
+          "LX.prod_reverse_generators",
+          "LX.wordLengths",
+          "LX.wordLengths_reflected_inv",
+          "LX.dist_reflected_inv",
+          "LX.score_eq_dist",
+          "LX.score5",
+          "LX.check5",
+          "LX.allFive",
+          "LX.allFive_spec",
+          "LX.five_table",
+          "LX.five_table_spec",
+          "LX.code5",
+          "LX.code5_injective",
+          "LX.code5_eq_1234",
+          "LX.five_card_count",
+          "LX.five"
+        ],
+        "compile_s": 2.751,
+        "kernel_s": 1.622
+      }
+    ]
+  ],
+  "strict_implicits": true,
+  "duration_s": 4.378,
+  "wall_s": 6.083,
+  "queue_wait_s": 0.0,
+  "pass_s": [
+    4.373
+  ],
+  "median_s": 4.373,
+  "worker": "lts-lean-cloud"
+}
