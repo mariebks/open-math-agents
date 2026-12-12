@@ -1,0 +1,62 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "strict_implicits": true,
+  "runs": [
+    [
+      {
+        "module": "FrameProof",
+        "sha256": "51a2fd033c7e8510b8c9afd8158d6636c82d19468f01dea598014fbbdea34a8e",
+        "theorems": [
+          "EqualDiameter.balance_intervals",
+          "EqualDiameter.move_far",
+          "EqualDiameter.long_chords",
+          "EqualDiameter.cap_upper",
+          "EqualDiameter.cap_lower",
+          "EqualDiameter.strict_side",
+          "EqualDiameter.cap_upper_rev",
+          "EqualDiameter.cap_lower_rev",
+          "EqualDiameter.certify_equal",
+          "EqualDiameter.exists_chord_normal",
+          "EqualDiameter.prescribed_bisection",
+          "EqualDiameter.slide_up",
+          "EqualDiameter.slide_down",
+          "EqualDiameter.controlled_cut",
+          "EqualDiameter.ControlledChild",
+          "EqualDiameter.ControlledCuts",
+          "EqualDiameter.small_cap_impossible",
+          "EqualDiameter.eight_piece_bound",
+          "EqualDiameter.strip_diagonals",
+          "EqualDiameter.width",
+          "EqualDiameter.width_le",
+          "EqualDiameter.abs_sub_le_width",
+          "EqualDiameter.width_mono",
+          "EqualDiameter.width_midpoint",
+          "EqualDiameter.Covered",
+          "EqualDiameter.cover_one",
+          "EqualDiameter.cover_join",
+          "EqualDiameter.cut_interiors",
+          "EqualDiameter.coordinate_varies",
+          "EqualDiameter.cap_terminal",
+          "EqualDiameter.eight_piece_cap",
+          "EqualDiameter.Around",
+          "EqualDiameter.around_start",
+          "EqualDiameter.around_join",
+          "EqualDiameter.normalized_base",
+          "EqualDiameter.normalized_box",
+          "EqualDiameter.point_dist_sq",
+          "EqualDiameter.strip_length",
+          "EqualDiameter.horizontal_length",
+          "EqualDiameter.narrow_cover",
+          "EqualDiameter.compressed_frame",
+          "EqualDiameter.oriented_diameter",
+          "EqualDiameter.similarity_image",
+          "EqualDiameter.normalize_dist_sq",
+          "EqualDiameter.normalize_diameter"
+        ],
+        "compile_s": 14.244,
+        "kernel_s": 2.542
+      }
+    ]
+  ]
+}
