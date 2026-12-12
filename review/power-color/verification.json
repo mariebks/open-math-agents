@@ -1,0 +1,53 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "strict_implicits": true,
+  "runs": [
+    [
+      {
+        "module": "Cube",
+        "sha256": "c4ada1951547071b69beeac698ccc85b5b4a7c3deea665e16d3386c60f28c713",
+        "theorems": [
+          "PowerColor.bad_bound",
+          "PowerColor.corner",
+          "PowerColor.flipEquiv",
+          "PowerColor.flipEquiv_apply",
+          "PowerColor.stateFintype",
+          "PowerColor.height_zeroState",
+          "PowerColor.parentLabel_zeroState",
+          "PowerColor.toggle_inv",
+          "PowerColor.height_le",
+          "PowerColor.height_up",
+          "PowerColor.avoid_all",
+          "PowerColor.enough_edges",
+          "PowerColor.turn_apply",
+          "PowerColor.turn_inv",
+          "PowerColor.turn_ne",
+          "PowerColor.near_self",
+          "PowerColor.near_le",
+          "PowerColor.near_up",
+          "PowerColor.step_symm",
+          "PowerColor.corner_step",
+          "PowerColor.center_eq",
+          "PowerColor.center_cover",
+          "PowerColor.path_roots",
+          "PowerColor.finite_transfer",
+          "PowerColor.universe_infinite",
+          "PowerColor.move_inv",
+          "PowerColor.move_ne",
+          "PowerColor.edge_symm",
+          "PowerColor.edge_irrefl",
+          "PowerColor.degree_bound",
+          "PowerColor.global_transfer",
+          "PowerColor.swap_cost",
+          "PowerColor.swap_sum",
+          "PowerColor.swap_agreements",
+          "PowerColor.many_types",
+          "PowerColor.additive_lower"
+        ],
+        "compile_s": 3.839,
+        "kernel_s": 1.627
+      }
+    ]
+  ]
+}
